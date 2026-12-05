@@ -22,7 +22,6 @@
   --acento: #9bff7f;
   --amarillo: #ffe372;
   --rojo: #ff9f9f;
-  --gris-barra: #3f3f3f;
 
   --f-mono: var(--font-fira), ui-monospace, 'Cascadia Code', monospace;
   --f-texto: var(--font-inter), system-ui, sans-serif;
@@ -522,52 +521,6 @@ h4 {
   line-height: 1.2;
 }
 
-.fila-paneles {
-  display: grid;
-  grid-template-columns: minmax(0, 2.6fr) minmax(18rem, 1fr);
-  gap: var(--hueco);
-}
-
-@media (max-width: 1000px) {
-  .fila-paneles {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-.serie {
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-}
-
-.serie__barras {
-  flex: 1 0 auto;
-  height: clamp(10rem, 16vw, 15rem);
-  margin-top: 1rem;
-  display: flex;
-  align-items: flex-end;
-  gap: 3px;
-  border-bottom: 1px solid #333;
-  background-image: linear-gradient(#1c1c1c 1px, transparent 1px);
-  background-size: 100% 25%;
-}
-
-.serie__barras i {
-  flex: 1 1 0;
-  min-width: 2px;
-  background: var(--gris-barra);
-  border-radius: 2px 2px 0 0;
-}
-
-.serie__barras i.fuerte {
-  background: var(--acento);
-}
-
-.serie__nota {
-  margin: 0.75rem 0 0;
-  font-size: 0.875rem;
-}
-
 .pipeline {
   font-family: var(--f-mono);
   font-size: var(--t-0);
@@ -577,14 +530,14 @@ h4 {
   list-style: none;
   margin: 0.9rem 0 0;
   padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 1.1rem;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1.5rem;
 }
 
 .pipeline li {
   position: relative;
-  padding: 0.5rem 0.65rem;
+  padding: 0.6rem 0.75rem;
   border: 1px solid var(--linea);
   border-radius: 6px;
 }
@@ -593,10 +546,26 @@ h4 {
 .pipeline li + li::before {
   content: '';
   position: absolute;
-  left: 1rem;
-  top: calc(-1.1rem - 1px);
-  height: 1.1rem;
-  border-left: 1px solid #474747;
+  top: 50%;
+  left: calc(-1.5rem - 1px);
+  width: 1.5rem;
+  border-top: 1px solid #474747;
+}
+
+@media (max-width: 1000px) {
+  .pipeline ol {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.1rem;
+  }
+
+  .pipeline li + li::before {
+    top: calc(-1.1rem - 1px);
+    left: 1rem;
+    width: auto;
+    height: 1.1rem;
+    border-top: 0;
+    border-left: 1px solid #474747;
+  }
 }
 
 .pipeline li.activo {
