@@ -9,14 +9,14 @@
 
 import { CAPACIDADES, CORREO, DESTACADOS, ENLACES, PERSONA, PROYECTOS } from './portfolio'
 
-export const TITULAR = 'Arquitecto de sistemas · Construyo con agentes de IA'
+export const TITULAR = 'Software Systems Architect & AI-Native Developer'
 
 /** Fecha de la última revisión del contenido: va al sitemap y a los datos estructurados */
 export const ACTUALIZADO = '2026-12-05'
 
 export const PRESENTACION = [
-  'Diseño y construyo sistemas de software completos: núcleos, lenguajes, plataformas e infraestructura. Defino su arquitectura, sus piezas, sus protocolos y sus modelos de datos, y los materializo con agentes de IA en la tecnología que pida el problema, aunque la esté aprendiendo sobre la marcha.',
-  'Detrás hay 30 años construyendo software, Linux desde 1998, redes, alta disponibilidad, GIS y sistemas en producción. Esa experiencia es la que permite dirigir a los agentes: detectar errores de concepto, cuestionar decisiones de arquitectura y validar lo que construyen.',
+  PERSONA.resumen,
+  'Esa experiencia es la que permite dirigir a los agentes: detectar errores de concepto, cuestionar decisiones de arquitectura y validar lo que construyen.',
   'No busco un empleo tradicional, pero estoy abierto a colaboraciones y a retos técnicos.',
 ]
 
@@ -140,7 +140,7 @@ export const periodo = x => `${fecha(x.desde)} – ${fecha(x.hasta)}`
 /** El CV en Markdown, para /curriculum-vitae/index.md y /llms-full.txt */
 export function cvMarkdown(siteUrl) {
   const l = []
-  l.push(`# ${PERSONA.nombre}`, '', `**${TITULAR}**`, '')
+  l.push(`# ${PERSONA.nombre}`, '', `**${TITULAR}**`, '', PERSONA.areas, '')
   l.push(`${PERSONA.lugar} · ${CORREO} · ${ENLACES.github}${ENLACES.linkedin ? ` · ${ENLACES.linkedin}` : ''}`, '')
   l.push(`URL: ${siteUrl}/curriculum-vitae/ · actualizado el ${ACTUALIZADO}`, '')
   l.push(...PRESENTACION.flatMap(p => [p, '']))

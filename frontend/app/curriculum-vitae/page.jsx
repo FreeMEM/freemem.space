@@ -48,6 +48,7 @@ export default function Curriculum() {
         <p className="orden cabeza-entrada__ruta">cat /curriculum-vitae/</p>
         <h1>{PERSONA.nombre}</h1>
         <p className="cv__titular acento">{TITULAR}</p>
+        <p className="cv__areas tenue">{PERSONA.areas}</p>
         <ul className="cv__contacto">
           <li>{PERSONA.lugar}</li>
           <li><a href={`mailto:${CORREO}`}>{CORREO}</a></li>

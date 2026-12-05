@@ -31,10 +31,12 @@ export default function Presentacion() {
             {PERSONA.nombre} <span className="tenue">({PERSONA.alias})</span>
           </p>
           <p className="orden">cat ~/rol</p>
+          <p className="salida">{PERSONA.titulo}</p>
           <h1 id="heroe-titulo">
             {PERSONA.rol}.<br />
             <span className="acento">{PERSONA.lema}</span>
           </h1>
+          <p className="heroe__areas tenue">{PERSONA.areas}</p>
           <p className="heroe__resumen">{PERSONA.resumen}</p>
           <p className="nota-shell">{PERSONA.frase}</p>
           <div className="acciones">

@@ -27,7 +27,7 @@ export async function GET() {
 
 ## Sobre el autor
 
-${PERSONA.nombre} diseña sistemas completos (núcleos, lenguajes, plataformas e infraestructura) y los materializa con agentes de IA en la tecnología que pida el problema. Lleva 30 años construyendo software y usa Linux desde 1998. Su lema: "${PERSONA.frase}"
+${PERSONA.nombre} es ${PERSONA.titulo.replace(' · ', ' y ')} (${PERSONA.areas.toLowerCase()}). Diseña sistemas de software complejos con arquitecturas modulares y tecnologías open source, y los construye con agentes de IA como parte del proceso de ingeniería. Lleva 30 años en ingeniería de software y usa Linux desde 1998. Su lema: "${PERSONA.frase}"
 
 - Currículum: ${SITE_URL}/curriculum-vitae/ (en Markdown: ${SITE_URL}/curriculum-vitae/index.md)
 - Trayectoria: ${EXPERIENCIA.map(x => `${x.org} (${periodo(x)})`).join('; ')}
