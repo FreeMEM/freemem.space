@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { textoPlano } from '@/lib/contenido'
-import { ENLACES } from '@/lib/portfolio'
+import { CORREO, ENLACES } from '@/lib/portfolio'
 import EnlaceCookies from './EnlaceCookies'
 
 export default function Pie({ sitio, categorias }) {
@@ -9,6 +9,7 @@ export default function Pie({ sitio, categorias }) {
       <div>
         <h2 className="orden">contacto</h2>
         <ul>
+          <li><a href={`mailto:${CORREO}`}>{CORREO}</a></li>
           <li><a href={ENLACES.github}>github.com/FreeMEM</a></li>
           {ENLACES.linkedin && <li><a href={ENLACES.linkedin}>LinkedIn</a></li>}
           <li><a href="/feed/">/feed/ · RSS</a></li>

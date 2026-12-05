@@ -6,7 +6,7 @@ import Proyectos from '@/components/inicio/Proyectos'
 import { Capacidades, Trayectoria, UltimasEntradas } from '@/components/inicio/Carrera'
 import { getEntradas, getSitio, SITE_URL } from '@/lib/wordpress'
 import { getContribuciones, getReposActivos } from '@/lib/github'
-import { CAPACIDADES, ENLACES, PERSONA } from '@/lib/portfolio'
+import { CAPACIDADES, CORREO, ENLACES, PERSONA } from '@/lib/portfolio'
 import { textoPlano } from '@/lib/contenido'
 
 export const metadata = {
@@ -60,6 +60,7 @@ export default async function Inicio({ searchParams }) {
           name: 'Francisco Tapias Bravo',
           alternateName: 'FreeMEM',
           jobTitle: PERSONA.rol,
+          email: `mailto:${CORREO}`,
           description: PERSONA.resumen,
           url: SITE_URL,
           homeLocation: { '@type': 'Place', name: PERSONA.lugar },

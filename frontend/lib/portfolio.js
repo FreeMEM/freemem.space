@@ -35,6 +35,8 @@ export const ENLACES = {
   linkedin: 'https://www.linkedin.com/in/francisco-tapias-freemem/',
 }
 
+export const CORREO = 'devel@freemem.space'
+
 /** Cómo trabajo, de la idea a producción */
 export const PIPELINE = [
   ['idea', 'problema y restricciones'],
