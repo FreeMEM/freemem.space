@@ -1,88 +1,99 @@
 /**
  * El ojo de FreeMEM en píxeles, al estilo de los sprites que pinta una terminal
- * junto al fastfetch. Se calcula una vez: un almendrado con contorno, un iris de
- * anillos de colores, la pupila con su brillo y unas pestañas.
+ * junto al fastfetch. Sale del logo de Gestión Experta (el ojo afilado), pasado a
+ * una rejilla de 46 × 25 y coloreado en oscuro: el cuerpo casi negro con el borde de
+ * neón (violeta a rojo), el iris de fuego y la pupila rasgada.
  *
  * Devuelve { ancho, alto, pixeles: [{ x, y, c }] } para pintarlo como SVG.
  */
 
-const ANCHO = 40
-const ALTO = 24
-const CX = 20
-const CY = 13
-const MEDIA_ALTURA = 8.2
-
-const C = {
-  contorno: '#1c1c1c',
-  blanco: '#f4f1f6',
-  sombra: '#c7c0d4',
-  pupila: '#0b0b0b',
-  brillo: '#ffffff',
-}
-
-// Del centro hacia fuera: violeta, azul, verde, amarillo, naranja y magenta
-const ANILLOS = [
-  [2.4, C.pupila],
-  [3.4, '#8a5cff'],
-  [4.4, '#7fd4ff'],
-  [5.3, '#9bff7f'],
-  [6.1, '#ffe372'],
-  [6.9, '#ff7a3d'],
-  [7.6, '#e040c8'],
+// "#" párpado, "o" iris, "@" pupila, "." vacío
+const MAPA = [
+  '.....................###......................',
+  '..................########....................',
+  '...............#############..................',
+  '............##################................',
+  '..........######################..............',
+  '.......############################...........',
+  '....#################################.........',
+  '.....................##################.......',
+  '.....................######ooo###########.....',
+  '....................######o@@@o############...',
+  '...................#######@@@@@#####..######..',
+  '...................###o###@@@@@######........#',
+  '...................###o###o@@@o######.......##',
+  '......#............###oo#########o###......##.',
+  '......###..........###ooo#######oo###.....###.',
+  '.......###.........###oooo#####ooo###....###..',
+  '........####.......####oooooooooo###...#####..',
+  '.........#####......###oooooooooo###..#####...',
+  '..........######....####ooooooo###########....',
+  '...........#######...######oo############.....',
+  '...........#############################......',
+  '............###########################.......',
+  '.............########################.........',
+  '..............#####################...........',
+  '................#################.............',
+  '...................##########.................',
 ]
 
-const PESTANAS = ['#e040c8', '#ff7a3d', '#ffe372', '#9bff7f', '#7fd4ff', '#8a5cff', '#e040c8']
+// Neón del borde del párpado, de izquierda a derecha
+const NEON = ['#6a2cff', '#b03cff', '#ff3fa4', '#ff2a4a', '#ff6a2a']
+// El cuerpo, casi negro con un tinte que va del violeta al granate
+const CUERPO = ['#1b0f2a', '#2a0b1c']
+// Iris de fuego: claro arriba, rojo abajo
+const FUEGO = ['#fff3a0', '#ffd23f', '#ff8a2a', '#ff3b2a', '#c4142e']
+const PUPILA = '#050505'
+const NUCLEO = ['#fff7d6', '#ffcf3f']
 
-function dentro(x, y) {
-  const t = (x + 0.5) / ANCHO
-  if (t <= 0 || t >= 1) return false
-  const h = MEDIA_ALTURA * Math.pow(Math.sin(Math.PI * t), 0.75)
-  return Math.abs(y + 0.5 - CY) < h
+const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16))
+const aHex = rgb => '#' + rgb.map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('')
+const mezcla = (a, b, t) => aHex(hex(a).map((v, i) => v + (hex(b)[i] - v) * t))
+
+function degradado(paradas, t) {
+  const p = Math.min(paradas.length - 1.0001, Math.max(0, t * (paradas.length - 1)))
+  const i = Math.floor(p)
+  return mezcla(paradas[i], paradas[i + 1], p - i)
 }
 
 function calcular() {
-  const mapa = new Map()
-  const poner = (x, y, c) => {
-    if (x >= 0 && y >= 0 && x < ANCHO && y < ALTO) mapa.set(`${x},${y}`, { x, y, c })
-  }
+  const alto = MAPA.length
+  const ancho = MAPA[0].length
+  const en = (x, y) => (MAPA[y] && MAPA[y][x]) || '.'
+  const vecinos = (x, y) => [en(x - 1, y), en(x + 1, y), en(x, y - 1), en(x, y + 1)]
+  const vecinos2 = (x, y) => [en(x - 2, y), en(x + 2, y), en(x, y - 2), en(x, y + 2), en(x - 1, y - 1), en(x + 1, y + 1), en(x - 1, y + 1), en(x + 1, y - 1)]
 
-  for (let y = 0; y < ALTO; y++) {
-    for (let x = 0; x < ANCHO; x++) {
-      if (!dentro(x, y)) continue
-      const borde = !dentro(x - 1, y) || !dentro(x + 1, y) || !dentro(x, y - 1) || !dentro(x, y + 1)
-      if (borde) {
-        poner(x, y, C.contorno)
-        continue
-      }
-      const d = Math.hypot(x + 0.5 - CX, y + 0.5 - CY)
-      const anillo = ANILLOS.find(([r]) => d < r)
-      if (anillo) {
-        poner(x, y, anillo[1])
+  // Dónde están el iris y la pupila, para los degradados
+  const de = k => MAPA.flatMap((f, y) => [...f].map((c, x) => (c === k ? [x, y] : null)).filter(Boolean))
+  const iris = de('o')
+  const pupila = de('@')
+  const yIris = [Math.min(...iris.map(p => p[1])), Math.max(...iris.map(p => p[1]))]
+  const xPupila = [Math.min(...pupila.map(p => p[0])), Math.max(...pupila.map(p => p[0]))]
+  const centroPupila = Math.round((xPupila[0] + xPupila[1]) / 2)
+
+  const pixeles = []
+  for (let y = 0; y < alto; y++) {
+    for (let x = 0; x < ancho; x++) {
+      const k = en(x, y)
+      if (k === '.') continue
+      const t = x / (ancho - 1)
+      let c
+      if (k === '#') {
+        const neon = degradado(NEON, t)
+        if (vecinos(x, y).includes('.')) c = neon
+        else if (vecinos2(x, y).includes('.')) c = mezcla(degradado(CUERPO, t), neon, 0.3)
+        else c = degradado(CUERPO, t)
+      } else if (k === 'o') {
+        c = degradado(FUEGO, (y - yIris[0]) / Math.max(1, yIris[1] - yIris[0]))
       } else {
-        // El blanco se sombrea bajo el párpado de arriba y hacia las esquinas
-        const sombra = !dentro(x, y - 2) || Math.abs(x + 0.5 - CX) > ANCHO * 0.36
-        poner(x, y, sombra ? C.sombra : C.blanco)
+        // Pupila rasgada en vertical sobre un núcleo encendido
+        c = x === centroPupila ? PUPILA : degradado(NUCLEO, Math.abs(x - centroPupila) / 3)
       }
+      pixeles.push({ x, y, c })
     }
   }
 
-  // El brillo de la pupila, arriba a la izquierda
-  for (const [dx, dy] of [[-2, -3], [-1, -3], [-2, -2], [-1, -2], [1, 1]]) poner(CX + dx, CY + dy, C.brillo)
-
-  // Pestañas: trazos inclinados que salen del párpado de arriba, en abanico
-  const columnas = [7, 11, 15, 20, 25, 29, 33]
-  columnas.forEach((x, i) => {
-    let y = 0
-    while (y < ALTO && !dentro(x, y)) y++
-    const inclinacion = Math.sign(x - CX)
-    const largo = 3 + (i % 2)
-    for (let k = 1; k <= largo; k++) {
-      const px = x + Math.round((inclinacion * k) / 2)
-      poner(px, y - k, PESTANAS[i])
-    }
-  })
-
-  return { ancho: ANCHO, alto: ALTO, pixeles: [...mapa.values()] }
+  return { ancho, alto, pixeles }
 }
 
 export const OJO = calcular()
