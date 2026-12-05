@@ -32,8 +32,7 @@ export const FICHA = [
 
 export const ENLACES = {
   github: 'https://github.com/FreeMEM',
-  // Sin dirección no sale el enlace
-  linkedin: null,
+  linkedin: 'https://www.linkedin.com/in/francisco-tapias-freemem/',
 }
 
 /** Cómo trabajo, de la idea a producción */
