@@ -2,7 +2,8 @@
  * El ojo de FreeMEM en píxeles, al estilo de los sprites que pinta una terminal
  * junto al fastfetch. Sale del logo de Gestión Experta (el ojo afilado), pasado a
  * una rejilla de 46 × 25 y coloreado en oscuro: el cuerpo casi negro con el borde de
- * neón (violeta a rojo), el iris de fuego y la pupila rasgada.
+ * neón (violeta a rojo), el blanco del ojo claro, el iris de fuego y la pupila
+ * rasgada.
  *
  * Devuelve { ancho, alto, pixeles: [{ x, y, c }] } para pintarlo como SVG.
  */
@@ -44,6 +45,13 @@ const CUERPO = ['#1b0f2a', '#2a0b1c']
 // Iris de fuego: claro arriba, rojo abajo
 const FUEGO = ['#fff3a0', '#ffd23f', '#ff8a2a', '#ff3b2a', '#c4142e']
 const PUPILA = '#050505'
+// El iris, del centro al borde, y el aro oscuro que lo cierra
+const IRIS = ['#ff6a2a', '#e0203a', '#8a0e34', '#4a0726']
+const ARO = '#16040e'
+const IRIS_CENTRO = [28.5, 11.5]
+const IRIS_RADIO = 8.3
+// El blanco del ojo, con sombra bajo el párpado
+const BLANCO = { luz: '#ece7f2', sombra: '#a89fbb' }
 const NUCLEO = ['#fff7d6', '#ffcf3f']
 
 const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16))
@@ -71,16 +79,30 @@ function calcular() {
   const xPupila = [Math.min(...pupila.map(p => p[0])), Math.max(...pupila.map(p => p[0]))]
   const centroPupila = Math.round((xPupila[0] + xPupila[1]) / 2)
 
+  // El blanco del ojo: huecos con párpado encima y debajo en la misma columna
+  const hayArriba = (x, y) => MAPA.slice(0, y).some(f => f[x] === '#')
+  const hayAbajo = (x, y) => MAPA.slice(y + 1).some(f => f[x] === '#')
+  const blanco = (x, y) => y >= 0 && y < alto && en(x, y) === '.' && hayArriba(x, y) && hayAbajo(x, y)
+
   const pixeles = []
   for (let y = 0; y < alto; y++) {
     for (let x = 0; x < ancho; x++) {
       const k = en(x, y)
-      if (k === '.') continue
+      if (k === '.') {
+        if (blanco(x, y)) pixeles.push({ x, y, c: en(x, y - 1) === '#' ? BLANCO.sombra : BLANCO.luz })
+        continue
+      }
       const t = x / (ancho - 1)
       let c
-      if (k === '#') {
+      const dIris = Math.hypot(x + 0.5 - IRIS_CENTRO[0], y + 0.5 - IRIS_CENTRO[1])
+      if (k === '#' && y >= 8 && dIris < IRIS_RADIO) {
+        c = dIris > IRIS_RADIO - 1.2 ? ARO : degradado(IRIS, dIris / IRIS_RADIO)
+      } else if (k === '#') {
         const neon = degradado(NEON, t)
-        if (vecinos(x, y).includes('.')) c = neon
+        // Hacia fuera, borde de neón; hacia el blanco del ojo, aro oscuro
+        const fuera = (vx, vy) => en(vx, vy) === '.' && !blanco(vx, vy)
+        if ([[x - 1, y], [x + 1, y], [x, y - 1], [x, y + 1]].some(([vx, vy]) => blanco(vx, vy)) && !vecinos(x, y).some((v, i) => v === '.' && fuera(...[[x - 1, y], [x + 1, y], [x, y - 1], [x, y + 1]][i]))) c = ARO
+        else if (vecinos(x, y).includes('.')) c = neon
         else if (vecinos2(x, y).includes('.')) c = mezcla(degradado(CUERPO, t), neon, 0.3)
         else c = degradado(CUERPO, t)
       } else if (k === 'o') {
