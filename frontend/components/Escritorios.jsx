@@ -25,7 +25,8 @@ function seccionVisible(ruta) {
   // En una página corta el pie se ve sin bajar: entonces solo cuenta si se pidió
   const pie = document.getElementById('contacto')
   const bajado = window.scrollY > 0 || window.location.hash === '#contacto'
-  if (pie && bajado && pie.getBoundingClientRect().top < window.innerHeight * 0.6) return 5
+  const alFinal = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4
+  if (pie && bajado && (alFinal || pie.getBoundingClientRect().top < window.innerHeight * 0.6)) return 5
   const proyectos = ruta === '/' && document.getElementById('proyectos')
   if (proyectos) {
     const { top, bottom } = proyectos.getBoundingClientRect()
