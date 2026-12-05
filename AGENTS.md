@@ -95,7 +95,11 @@ De ahí salen las reglas:
 - Google Analytics 4 (`G-K9SH40W4GY`) solo carga si el visitante acepta en el aviso
   (`components/Analitica.jsx`). Search Console se verifica con
   `public/google0ac0168ea35fcffb.html`, el fichero que puso Site Kit: no borrarlo.
-- Para modelos de lenguaje: `/llms.txt`, `/llms-full.txt` y `/<slug>/index.md`.
+- SEO y GEO: la persona va en schema.org con un `@id` fijo (`/#persona`, `personaLD()` en
+  `lib/portfolio.js`) que comparten portada, CV y autor de las entradas. La imagen
+  para redes la genera `app/opengraph-image.jsx`. Para modelos de lenguaje:
+  `/llms.txt` (empieza por el autor y sus proyectos), `/llms-full.txt`,
+  `/<slug>/index.md` y `/curriculum-vitae/index.md`.
 - Hay entradas desde 2004 (las de 2004-2006 rescatadas del Mambo de old.tapiasbravo.com), con shortcodes viejos: `[youtube]` se convierte en
   `lib/contenido.js` y los de CodeColorer los pinta el plugin.
 

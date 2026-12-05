@@ -6,13 +6,14 @@ import Proyectos from '@/components/inicio/Proyectos'
 import { Capacidades, Trayectoria, UltimasEntradas } from '@/components/inicio/Carrera'
 import { getEntradas, getSitio, SITE_URL } from '@/lib/wordpress'
 import { getContribuciones, getReposActivos } from '@/lib/github'
-import { CAPACIDADES, CORREO, ENLACES, PERSONA } from '@/lib/portfolio'
+import { DESCRIPCION, PERSONA, personaLD, proyectosLD } from '@/lib/portfolio'
 import { textoPlano } from '@/lib/contenido'
 
 export const metadata = {
   title: { absolute: `${PERSONA.nombre} · ${PERSONA.rol} · FreeMEM` },
-  description: `${PERSONA.rol}. ${PERSONA.lema} ${PERSONA.resumen}`,
+  description: DESCRIPCION,
   alternates: { canonical: `${SITE_URL}/` },
+  openGraph: { type: 'profile', title: `${PERSONA.nombre} · ${PERSONA.rol}`, description: DESCRIPCION, url: `${SITE_URL}/` },
 }
 
 const API_URL = process.env.WORDPRESS_API_URL || 'http://localhost:8080/wp-json'
@@ -55,19 +56,11 @@ export default async function Inicio({ searchParams }) {
       {
         '@type': 'ProfilePage',
         url: `${SITE_URL}/`,
-        mainEntity: {
-          '@type': 'Person',
-          name: 'Francisco Tapias Bravo',
-          alternateName: 'FreeMEM',
-          jobTitle: PERSONA.rol,
-          email: `mailto:${CORREO}`,
-          description: PERSONA.resumen,
-          url: SITE_URL,
-          homeLocation: { '@type': 'Place', name: PERSONA.lugar },
-          knowsAbout: CAPACIDADES.map(([nombre]) => nombre),
-          sameAs: Object.values(ENLACES).filter(Boolean),
-        },
+        name: `${PERSONA.nombre} · ${PERSONA.rol}`,
+        inLanguage: 'es-ES',
+        mainEntity: personaLD(SITE_URL),
       },
+      proyectosLD(SITE_URL),
     ],
   }
   return (

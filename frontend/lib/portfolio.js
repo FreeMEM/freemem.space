@@ -20,7 +20,7 @@ export const PERSONA = {
 export const FICHA = [
   ['rol', 'arquitecto de sistemas · AI-native'],
   ['uptime', '30+ años en software'],
-  ['linux', 'en producción desde 2001'],
+  ['linux', 'desde 1998'],
   ['lenguajes', 'Rust · C · Dash · Python · TS'],
   ['infra', 'Proxmox · LXC · Docker · K8s'],
   ['datos', 'PostGIS · TimescaleDB · ScyllaDB'],
@@ -37,6 +37,72 @@ export const ENLACES = {
 
 export const CORREO = 'devel@freemem.space'
 
+/** Descripción corta (menos de 160 caracteres) para buscadores y redes */
+export const DESCRIPCION =
+  'Francisco A. Tapias Bravo (FreeMEM), arquitecto de sistemas en Málaga. Diseño núcleos, lenguajes y plataformas y los construyo con agentes de IA.'
+
+/** Temas que domina, para los datos estructurados (knowsAbout) */
+export const TEMAS = [
+  'Arquitectura de software',
+  'Arquitectura de sistemas',
+  'Desarrollo con agentes de IA',
+  'Model Context Protocol',
+  'Rust',
+  'Linux',
+  'Sistemas operativos',
+  'Compiladores',
+  'Sistemas distribuidos',
+  'Alta disponibilidad',
+  'Proxmox',
+  'PostgreSQL',
+  'GIS',
+  'Esquema Nacional de Seguridad',
+  'Commodore Amiga',
+]
+
+/**
+ * La persona en schema.org, con un @id fijo para que la portada, el CV y las
+ * entradas del blog hablen de la misma entidad.
+ */
+export function personaLD(siteUrl) {
+  return {
+    '@type': 'Person',
+    '@id': `${siteUrl}/#persona`,
+    name: PERSONA.nombre,
+    alternateName: [PERSONA.alias, 'Francisco Tapias Bravo'],
+    jobTitle: PERSONA.rol,
+    description: DESCRIPCION,
+    email: `mailto:${CORREO}`,
+    url: `${siteUrl}/`,
+    image: `${siteUrl}/opengraph-image/`,
+    address: { '@type': 'PostalAddress', addressLocality: 'Fuengirola', addressRegion: 'Málaga', addressCountry: 'ES' },
+    knowsAbout: TEMAS,
+    knowsLanguage: ['es', 'en'],
+    sameAs: Object.values(ENLACES).filter(Boolean),
+  }
+}
+
+/** Los proyectos como obras de software de la persona */
+export function proyectosLD(siteUrl) {
+  return {
+    '@type': 'ItemList',
+    name: 'Proyectos de FreeMEM',
+    itemListElement: PROYECTOS.map((p, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      item: {
+        '@type': 'SoftwareSourceCode',
+        name: p.id,
+        description: p.desc,
+        url: p.url || (p.repo ? `https://github.com/FreeMEM/${p.repo}` : undefined),
+        codeRepository: p.repo ? `https://github.com/FreeMEM/${p.repo}` : undefined,
+        programmingLanguage: p.stack,
+        author: { '@id': `${siteUrl}/#persona` },
+      },
+    })),
+  }
+}
+
 /** Cómo trabajo, de la idea a producción */
 export const PIPELINE = [
   ['idea', 'problema y restricciones'],
@@ -52,7 +118,7 @@ export const PIPELINE = [
  */
 export const PROYECTOS = [
   { id: 'dashos', capa: 'núcleo / SO', stack: 'Rust · C (Emu68)', estado: 'activo', repo: 'dashos', desc: 'SO propio: micronúcleo en Rust para Pi 4 y x86-64, con caja Amiga.' },
-  { id: 'dash', capa: 'lenguaje', stack: 'C → C / A64', estado: 'activo', repo: 'dash', desc: 'Lenguaje que compila a C para el Amiga y a ELF para DashOS.' },
+  { id: 'dash', capa: 'lenguaje', stack: 'C → C / A64', estado: 'activo', repo: 'dash', desc: 'Lenguaje que transpila a C para el Amiga y compila a ELF para DashOS.' },
   { id: 'hangar', capa: 'distribución', stack: 'Dash · Python', estado: 'activo', url: 'https://hangar.freemem.space', repo: 'hangar', desc: 'Catálogo, instalador y actualizador de software Amiga.' },
   { id: 'tachyon', capa: 'aplicación', stack: 'Dash · QuickJS', estado: 'alfa', repo: 'tachyon', desc: 'Navegador web para AmigaOS 3.x con HTTPS, CSS y JavaScript.' },
   { id: 'inferencia', capa: 'IA', stack: 'Dash · LLM local', estado: 'activo', repo: 'inferencia', desc: 'Un modelo que programa en el Amiga por ARexx, sin nube.' },
@@ -89,7 +155,7 @@ export const DESTACADOS = [
     url: 'https://github.com/FreeMEM/dash',
     textoEnlace: 'github.com/FreeMEM/dash',
     problema: 'Programar el Amiga hoy sin pelear con el C de 1990.',
-    arquitectura: 'Un lenguaje que compila a C y a A64. Encima, un IDE, un gestor de paquetes y aplicaciones reales.',
+    arquitectura: 'Un lenguaje que transpila a C para el Amiga y compila a ELF (A64) para DashOS. Encima, un IDE, un gestor de paquetes y aplicaciones reales.',
     ingenieria: 'Forja (IDE), Hangar (paquetes), Tachyon (navegador), Fragua (juegos) y dashgit.',
     resultado: 'Un navegador web moderno escrito en Dash, funcionando en AmigaOS 3.x.',
   },

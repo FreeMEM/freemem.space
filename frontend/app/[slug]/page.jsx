@@ -55,8 +55,10 @@ export default async function Entrada({ params }) {
     url,
     mainEntityOfPage: url,
     inLanguage: 'es-ES',
-    author: { '@type': 'Person', name: e.autor, url: `${SITE_URL}/la-bitacora-de-freemem/` },
-    publisher: { '@type': 'Person', name: 'Francisco Tapias Bravo', url: SITE_URL },
+    author: /Tapias/.test(e.autor)
+      ? { '@type': 'Person', '@id': `${SITE_URL}/#persona`, name: 'Francisco A. Tapias Bravo', url: `${SITE_URL}/` }
+      : { '@type': 'Person', name: e.autor },
+    publisher: { '@type': 'Person', '@id': `${SITE_URL}/#persona`, name: 'Francisco A. Tapias Bravo', url: `${SITE_URL}/` },
     image: e.imagen?.src,
     articleSection: e.categorias.map(c => c.nombre),
     keywords: e.etiquetas.map(t => t.nombre).join(', ') || undefined,

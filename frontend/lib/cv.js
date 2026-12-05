@@ -11,9 +11,12 @@ import { CAPACIDADES, CORREO, DESTACADOS, ENLACES, PERSONA, PROYECTOS } from './
 
 export const TITULAR = 'Arquitecto de sistemas · Construyo con agentes de IA'
 
+/** Fecha de la última revisión del contenido: va al sitemap y a los datos estructurados */
+export const ACTUALIZADO = '2026-12-05'
+
 export const PRESENTACION = [
   'Diseño y construyo sistemas de software completos: núcleos, lenguajes, plataformas e infraestructura. Defino su arquitectura, sus piezas, sus protocolos y sus modelos de datos, y los materializo con agentes de IA en la tecnología que pida el problema, aunque la esté aprendiendo sobre la marcha.',
-  'Detrás hay 30 años construyendo software: Linux, redes, alta disponibilidad, GIS y sistemas en producción. Esa experiencia es la que permite dirigir a los agentes: detectar errores de concepto, cuestionar decisiones de arquitectura y validar lo que construyen.',
+  'Detrás hay 30 años construyendo software, Linux desde 1998, redes, alta disponibilidad, GIS y sistemas en producción. Esa experiencia es la que permite dirigir a los agentes: detectar errores de concepto, cuestionar decisiones de arquitectura y validar lo que construyen.',
   'No busco un empleo tradicional, pero estoy abierto a colaboraciones y a retos técnicos.',
 ]
 
@@ -120,7 +123,7 @@ export const HERRAMIENTAS = [
   ['lenguajes', 'Rust, C, Dash, Python, TypeScript y SQL. Antes, PHP, Ruby y C#.'],
   ['backend y web', 'Axum, Django y DRF, Celery, React, Next.js, React Native y Expo, deck.gl.'],
   ['datos', 'PostgreSQL y PostGIS, TimescaleDB, ScyllaDB, Redis, MySQL y Galera, Elasticsearch, Cassandra.'],
-  ['infraestructura', 'Linux desde 2001, Proxmox desde 2010, LXC, Docker, Kubernetes, HAProxy, Nginx, Ansible, Jenkins.'],
+  ['infraestructura', 'Linux desde 1998, Proxmox desde 2010, LXC, Docker, Kubernetes, HAProxy, Nginx, Ansible, Jenkins.'],
   ['observabilidad', 'Grafana, Prometheus y Loki.'],
   ['seguridad', 'ENS y RGPD, cortafuegos, ModSecurity, VPN y certificados.'],
   ['IA', 'Agentes de programación, servidores MCP y modelos locales.'],
@@ -139,7 +142,7 @@ export function cvMarkdown(siteUrl) {
   const l = []
   l.push(`# ${PERSONA.nombre}`, '', `**${TITULAR}**`, '')
   l.push(`${PERSONA.lugar} · ${CORREO} · ${ENLACES.github}${ENLACES.linkedin ? ` · ${ENLACES.linkedin}` : ''}`, '')
-  l.push(`URL: ${siteUrl}/curriculum-vitae/`, '')
+  l.push(`URL: ${siteUrl}/curriculum-vitae/ · actualizado el ${ACTUALIZADO}`, '')
   l.push(...PRESENTACION.flatMap(p => [p, '']))
   l.push(`> ${PERSONA.frase}`, '')
   l.push('## Capacidades', '', ...CAPACIDADES.map(([n, t]) => `- **${n}**: ${t}`), '')

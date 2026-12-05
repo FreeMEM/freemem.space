@@ -1,38 +1,44 @@
 import DatosEstructurados from '@/components/DatosEstructurados'
 import { Capacidades } from '@/components/inicio/Carrera'
 import { Destacados, Unidades } from '@/components/inicio/Proyectos'
-import { EXPERIENCIA, HERRAMIENTAS, IDIOMAS, PRESENTACION, TITULAR, periodo } from '@/lib/cv'
-import { CORREO, ENLACES, PERSONA } from '@/lib/portfolio'
+import { ACTUALIZADO, EXPERIENCIA, HERRAMIENTAS, IDIOMAS, PRESENTACION, TITULAR, periodo } from '@/lib/cv'
+import { CORREO, ENLACES, PERSONA, personaLD, proyectosLD } from '@/lib/portfolio'
 import { SITE_URL } from '@/lib/wordpress'
 
 const DESCRIPCION =
-  'Currículum de Francisco A. Tapias Bravo: arquitecto de sistemas que construye con agentes de IA. Proyectos, experiencia desde 2001 y herramientas.'
+  'Currículum de Francisco A. Tapias Bravo (FreeMEM): arquitecto de sistemas que construye con agentes de IA. Proyectos, experiencia y herramientas.'
 
 export const metadata = {
-  title: `Currículum · ${PERSONA.nombre}`,
+  title: { absolute: `Currículum de ${PERSONA.nombre} · ${PERSONA.rol}` },
   description: DESCRIPCION,
   alternates: {
     canonical: `${SITE_URL}/curriculum-vitae/`,
     types: { 'text/markdown': `${SITE_URL}/curriculum-vitae/index.md` },
   },
-  openGraph: { type: 'profile', title: `${PERSONA.nombre} · ${TITULAR}`, description: DESCRIPCION },
+  openGraph: { type: 'profile', title: `Currículum de ${PERSONA.nombre}`, description: DESCRIPCION, url: `${SITE_URL}/curriculum-vitae/` },
 }
 
 export default function Curriculum() {
   const ld = {
     '@context': 'https://schema.org',
-    '@type': 'ProfilePage',
-    url: `${SITE_URL}/curriculum-vitae/`,
-    mainEntity: {
-      '@type': 'Person',
-      name: PERSONA.nombre,
-      alternateName: PERSONA.alias,
-      jobTitle: PERSONA.rol,
-      email: `mailto:${CORREO}`,
-      url: SITE_URL,
-      sameAs: Object.values(ENLACES).filter(Boolean),
-      address: { '@type': 'PostalAddress', addressLocality: 'Fuengirola', addressRegion: 'Málaga', addressCountry: 'ES' },
-    },
+    '@graph': [
+      {
+        '@type': 'ProfilePage',
+        url: `${SITE_URL}/curriculum-vitae/`,
+        name: `Currículum de ${PERSONA.nombre}`,
+        inLanguage: 'es-ES',
+        dateModified: ACTUALIZADO,
+        mainEntity: personaLD(SITE_URL),
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${SITE_URL}/` },
+          { '@type': 'ListItem', position: 2, name: 'Currículum', item: `${SITE_URL}/curriculum-vitae/` },
+        ],
+      },
+      proyectosLD(SITE_URL),
+    ],
   }
 
   return (
