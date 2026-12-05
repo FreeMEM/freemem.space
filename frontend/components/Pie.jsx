@@ -17,7 +17,7 @@ export default function Pie({ sitio, categorias }) {
         </ul>
       </div>
       <div>
-        <h2 className="orden">ls /category/</h2>
+        <h2 className="orden" translate="no">ls /category/</h2>
         <ul>
           {categorias.filter(c => c.slug !== 'portada').slice(0, 8).map(c => (
             <li key={c.id}>

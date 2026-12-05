@@ -6,7 +6,7 @@ import { textoPlano } from '@/lib/contenido'
 export function Capacidades() {
   return (
     <section className="seccion" aria-labelledby="capacidades-titulo">
-      <h2 id="capacidades-titulo" className="orden">
+      <h2 id="capacidades-titulo" className="orden" translate="no">
         cat /proc/capacidades
       </h2>
       <div className="capacidades">
@@ -24,7 +24,7 @@ export function Capacidades() {
 export function Trayectoria() {
   return (
     <section id="trayectoria" className="seccion" aria-labelledby="trayectoria-titulo">
-      <h2 id="trayectoria-titulo" className="orden">
+      <h2 id="trayectoria-titulo" className="orden" translate="no">
         git log --oneline carrera
       </h2>
       <ol className="panel gitlog">
@@ -46,7 +46,7 @@ export function Trayectoria() {
 export function UltimasEntradas({ entradas, total }) {
   return (
     <section className="seccion" aria-labelledby="ultimas-titulo">
-      <h2 id="ultimas-titulo" className="orden">
+      <h2 id="ultimas-titulo" className="orden" translate="no">
         tail -n {entradas.length} /var/log/bitácora
       </h2>
       <ul className="panel cola">

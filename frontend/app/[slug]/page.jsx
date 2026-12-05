@@ -70,7 +70,7 @@ export default async function Entrada({ params }) {
     <article>
       {ld && <DatosEstructurados datos={ld} />}
       <header className="cabeza-entrada">
-        <p className="orden cabeza-entrada__ruta">cat /{e.slug}/</p>
+        <p className="orden cabeza-entrada__ruta" translate="no">cat /{e.slug}/</p>
         {esEntrada && (
           <p className="cabeza-entrada__meta">
             <time dateTime={e.fecha}>{formatoFecha(e.fecha)}</time>

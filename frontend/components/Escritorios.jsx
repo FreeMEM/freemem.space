@@ -73,7 +73,7 @@ export default function Escritorios() {
           </Link>
         ))}
       </nav>
-      <span className="barra__ruta" aria-hidden="true">
+      <span className="barra__ruta" aria-hidden="true" translate="no">
         freemem@freemem.space:{camino}
       </span>
     </>

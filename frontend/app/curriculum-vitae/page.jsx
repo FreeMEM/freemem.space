@@ -45,7 +45,7 @@ export default function Curriculum() {
     <article className="cv">
       <DatosEstructurados datos={ld} />
       <header className="cabeza-entrada">
-        <p className="orden cabeza-entrada__ruta">cat /curriculum-vitae/</p>
+        <p className="orden cabeza-entrada__ruta" translate="no">cat /curriculum-vitae/</p>
         <h1>{PERSONA.nombre}</h1>
         <p className="cv__titular acento">{TITULAR}</p>
         <p className="cv__areas tenue">{PERSONA.areas}</p>
@@ -60,7 +60,7 @@ export default function Curriculum() {
 
       <div className="cv__cuerpo">
         <section className="seccion" aria-labelledby="cv-presentacion">
-          <h2 id="cv-presentacion" className="orden">cat ~/presentación</h2>
+          <h2 id="cv-presentacion" className="orden" translate="no">cat ~/presentación</h2>
           <div className="panel cv__presentacion">
             {PRESENTACION.map(p => (
               <p key={p}>{p}</p>
@@ -72,13 +72,13 @@ export default function Curriculum() {
         <Capacidades />
 
         <section className="seccion" aria-labelledby="cv-proyectos">
-          <h2 id="cv-proyectos" className="orden">ls ~/proyectos</h2>
+          <h2 id="cv-proyectos" className="orden" translate="no">ls ~/proyectos</h2>
           <Destacados />
           <Unidades />
         </section>
 
         <section className="seccion" aria-labelledby="cv-experiencia">
-          <h2 id="cv-experiencia" className="orden">git log carrera</h2>
+          <h2 id="cv-experiencia" className="orden" translate="no">git log carrera</h2>
           <ol className="cv__experiencia">
             {EXPERIENCIA.map(x => (
               <li key={`${x.desde}-${x.org}`} className="panel">
@@ -100,7 +100,7 @@ export default function Curriculum() {
         </section>
 
         <section className="seccion" aria-labelledby="cv-herramientas">
-          <h2 id="cv-herramientas" className="orden">ls /usr/bin</h2>
+          <h2 id="cv-herramientas" className="orden" translate="no">ls /usr/bin</h2>
           <dl className="panel cv__herramientas">
             {HERRAMIENTAS.map(([nombre, texto]) => (
               <div key={nombre}>

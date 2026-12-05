@@ -21,16 +21,16 @@ export default function Presentacion() {
   return (
     <section className="heroe" aria-labelledby="heroe-titulo">
       <div className="ventana ventana--foco">
-        <div className="ventana__barra">
+        <div className="ventana__barra" translate="no">
           <span>terminator · freemem@shiva:~</span>
           <span>zsh</span>
         </div>
         <div className="ventana__cuerpo terminal">
-          <p className="orden">whoami</p>
+          <p className="orden" translate="no">whoami</p>
           <p className="salida">
             {PERSONA.nombre} <span className="tenue">({PERSONA.alias})</span>
           </p>
-          <p className="orden">cat ~/rol</p>
+          <p className="orden" translate="no">cat ~/rol</p>
           <p className="salida">{PERSONA.titulo}</p>
           <h1 id="heroe-titulo">
             {PERSONA.rol}.<br />
@@ -49,7 +49,7 @@ export default function Presentacion() {
       </div>
 
       <div className="ventana">
-        <div className="ventana__barra">
+        <div className="ventana__barra" translate="no">
           <span>fastfetch</span>
           <span>1/2</span>
         </div>
@@ -63,7 +63,7 @@ export default function Presentacion() {
             <dl>
               {FICHA.map(([clave, valor], i) => (
                 <div key={clave}>
-                  <dt>
+                  <dt translate="no">
                     <span aria-hidden="true" style={{ color: PALETA[i % 6] }}>{ICONOS[i]}</span> {clave}
                   </dt>{' '}
                   <dd><span className="tenue" aria-hidden="true">-&gt;</span> {valor}</dd>
