@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { FICHA, PERSONA } from '@/lib/portfolio'
-import { OJO } from '@/lib/ojo'
+import { OJO, TIRAS } from '@/lib/ojo'
 
 // Los colores de la terminal, para los iconos de la ficha y la fila de puntos
 const PALETA = ['#ff7272', '#9bff7f', '#ffe372', '#7fd4ff', '#c48cff', '#5fe0d0', '#f2f2f2', '#7a7a7a']
@@ -10,8 +10,8 @@ const ICONOS = ['◆', '▲', '■', '▶', '●', '◈', '◷', '✦', '⌂', '
 function Sprite() {
   return (
     <svg className="ficha__sprite" viewBox={`0 0 ${OJO.ancho} ${OJO.alto}`} shapeRendering="crispEdges" aria-hidden="true">
-      {OJO.pixeles.map(p => (
-        <rect key={`${p.x},${p.y}`} x={p.x} y={p.y} width="1.02" height="1.02" fill={p.c} />
+      {TIRAS.map(([x, y, largo, c]) => (
+        <rect key={`${x},${y}`} x={x} y={y} width={largo + 0.02} height="1.02" fill={c} />
       ))}
     </svg>
   )

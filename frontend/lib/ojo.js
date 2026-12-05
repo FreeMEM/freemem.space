@@ -1,88 +1,91 @@
 /**
  * El ojo de FreeMEM en píxeles, al estilo de los sprites que pinta una terminal
- * junto al fastfetch. Se calcula una vez: un almendrado con contorno, un iris de
- * anillos de colores, la pupila con su brillo y unas pestañas.
+ * junto al fastfetch. Sale de un ojo pintado al óleo, reducido a 48 × 36
+ * con 23 colores.
  *
- * Devuelve { ancho, alto, pixeles: [{ x, y, c }] } para pintarlo como SVG.
+ * OJO = { ancho, alto, pixeles: [{ x, y, c }] }. TIRAS une los píxeles seguidos
+ * del mismo color en una sola tira, para que el SVG pese poco.
  */
 
-const ANCHO = 40
-const ALTO = 24
-const CX = 20
-const CY = 13
-const MEDIA_ALTURA = 8.2
-
-const C = {
-  contorno: '#1c1c1c',
-  blanco: '#f4f1f6',
-  sombra: '#c7c0d4',
-  pupila: '#0b0b0b',
-  brillo: '#ffffff',
+const PALETA = {
+  a: '#231108',
+  b: '#2f160a',
+  c: '#512913',
+  d: '#5f311c',
+  e: '#6f3317',
+  f: '#754120',
+  g: '#764629',
+  h: '#775845',
+  i: '#884826',
+  j: '#893919',
+  k: '#934d27',
+  l: '#945430',
+  m: '#98694d',
+  n: '#9c623b',
+  o: '#a45633',
+  p: '#a76a46',
+  q: '#b07552',
+  r: '#b5815a',
+  s: '#b8896c',
+  t: '#c37a5c',
+  u: '#c5865b',
+  v: '#c78f70',
+  w: '#cd9f88',
 }
 
-// Del centro hacia fuera: violeta, azul, verde, amarillo, naranja y magenta
-const ANILLOS = [
-  [2.4, C.pupila],
-  [3.4, '#8a5cff'],
-  [4.4, '#7fd4ff'],
-  [5.3, '#9bff7f'],
-  [6.1, '#ffe372'],
-  [6.9, '#ff7a3d'],
-  [7.6, '#e040c8'],
+const MAPA = [
+  'qqqqqqqqqqqqqqpppnnnlliillllnnnnnllllllnnppppppp',
+  'qqqqqqqqppqqpppnliggdddddfffffgglnnnnnnpnnpppppp',
+  'qqqqqpppppnnnlgffddccbbbbbbbbbbbccflnnppppnpppqq',
+  'qqppppppnllgfdccbbbbaaabbbbbbbbbbbbccgnpqqpppppq',
+  'qppnnnnlggdccbbaaaaaaaaaabbbbbbbbbbbbbcfnqqqpppp',
+  'pppnnnigfcbaaaaaaaaaaabbbbbcccccddddcccbcgnqqppp',
+  'ppnnlggdcbaaaaaaaabbbbbbcccddefgiiiigffedcdgpppp',
+  'pnllgdcbaaaaaaaabbccccccdfgillnnnmpppnlkgffdlpqp',
+  'nlfdcbbaaaaaaabccccddefgilllnnnnpppqqqppnnlllnpp',
+  'lfdbbbbaaaaabbccddefiiillllnnnnnnppppqqqqpppnnpp',
+  'iecbbaaaaabbccddefiikklkkkkllllnnnnpppqqqqqqqppp',
+  'idcbbaaaabcddeeeefiiiiikkkikklllnnnppppqqqqqqqpp',
+  'fcbbbaabbceeeeeeeeeeejiiiiiiiiikllnnpppqqqqqqqqp',
+  'fcbbbabbcefeeeedcdeeeeeeeeejiiiiiillnnpppqqqqqqq',
+  'ecbbbbcdfiieeedcccccccccccccceejiikkklnpppqqqqqq',
+  'ebbbcdfiiijeeecccdflnqqqqqpngccceiikkkllnpqqqqqq',
+  'iccdflkkkieeeddeinpqtuvvvsvvvsqldceikkkklnpqqqqq',
+  'ligillkkieeeedfnqqqtttvvvqwwvvvtpieeiikkilnpqqqq',
+  'nnnnookkjeedeipqqqpqttvuqmsswwsvtpokiiiiiilnpqqq',
+  'ppppokkjjeeeipqqpqpgpgdcbbbbcdgppppookiiiiiilnpq',
+  'qqqpokijjeeeoooolidbbbbbaabbbaabbdikooliiiffilnn',
+  'ruuqolkkjeejkokfcbccdcbbbbbhgcbabccbcefiiifefgii',
+  'uuutpooojejjjjdcdggddbbccbabaabbbcgdbbdeeeeeeeef',
+  'vuuuqnoojjjjjcbdgmmggbbccbaaaabbbclgcceffeeeeeef',
+  'vvuuqppokkjjdbdgmqqmmcbeebbbbbcbbgmldgiiffeeedef',
+  'vvvuuqqpokjdccgmqssssgbejeccccebcmhdfiinmlifeeeg',
+  'vuvvvvsqojeccdlprsvwwsgcejjjjjccggfekkknqqmligil',
+  'vuuvvvspojdeijlprssvwwsmcceeecdgffikkknqqqqpnnnq',
+  'uuuursqokkjjijkpqssvwwwwsmhggmmmnokkklptsssqqqqr',
+  'uuurrqnllliedeioqrvwwwwwwwwsmhmnookkinqsvsssstss',
+  'rrqqppnlnpnkeefilmrrssssqmhgglooookklqrsvsvvvsss',
+  'qqqpppnnppnliijedigiglllgillkloookklqrsvvvwwvvvs',
+  'qppppqqqrqplijjjjiiiiiiifiijikikknnqrsvvvwwwwwww',
+  'qqppqqrsssqpifjjjjjjjijeeeeejjiinqrssvvwwwwwwwww',
+  'qqqqqqrssvvspieeeeeeeeeddeeeeilmqsvvvvwwwwwwwwww',
+  'qqqqqqqqrsvvvqnfeeeeeeeeeefiinqsvvvvwwwwwwwwwwww',
 ]
 
-const PESTANAS = ['#e040c8', '#ff7a3d', '#ffe372', '#9bff7f', '#7fd4ff', '#8a5cff', '#e040c8']
-
-function dentro(x, y) {
-  const t = (x + 0.5) / ANCHO
-  if (t <= 0 || t >= 1) return false
-  const h = MEDIA_ALTURA * Math.pow(Math.sin(Math.PI * t), 0.75)
-  return Math.abs(y + 0.5 - CY) < h
+export const OJO = {
+  ancho: MAPA[0].length,
+  alto: MAPA.length,
+  pixeles: MAPA.flatMap((fila, y) => [...fila].map((k, x) => ({ x, y, c: PALETA[k] })).filter(p => p.c)),
 }
 
-function calcular() {
-  const mapa = new Map()
-  const poner = (x, y, c) => {
-    if (x >= 0 && y >= 0 && x < ANCHO && y < ALTO) mapa.set(`${x},${y}`, { x, y, c })
+/** Las tiras [x, y, largo, color] de cada fila */
+export const TIRAS = MAPA.flatMap((fila, y) => {
+  const tiras = []
+  for (let x = 0; x < fila.length; ) {
+    let fin = x
+    while (fin + 1 < fila.length && fila[fin + 1] === fila[x]) fin++
+    if (PALETA[fila[x]]) tiras.push([x, y, fin - x + 1, PALETA[fila[x]]])
+    x = fin + 1
   }
-
-  for (let y = 0; y < ALTO; y++) {
-    for (let x = 0; x < ANCHO; x++) {
-      if (!dentro(x, y)) continue
-      const borde = !dentro(x - 1, y) || !dentro(x + 1, y) || !dentro(x, y - 1) || !dentro(x, y + 1)
-      if (borde) {
-        poner(x, y, C.contorno)
-        continue
-      }
-      const d = Math.hypot(x + 0.5 - CX, y + 0.5 - CY)
-      const anillo = ANILLOS.find(([r]) => d < r)
-      if (anillo) {
-        poner(x, y, anillo[1])
-      } else {
-        // El blanco se sombrea bajo el párpado de arriba y hacia las esquinas
-        const sombra = !dentro(x, y - 2) || Math.abs(x + 0.5 - CX) > ANCHO * 0.36
-        poner(x, y, sombra ? C.sombra : C.blanco)
-      }
-    }
-  }
-
-  // El brillo de la pupila, arriba a la izquierda
-  for (const [dx, dy] of [[-2, -3], [-1, -3], [-2, -2], [-1, -2], [1, 1]]) poner(CX + dx, CY + dy, C.brillo)
-
-  // Pestañas: trazos inclinados que salen del párpado de arriba, en abanico
-  const columnas = [7, 11, 15, 20, 25, 29, 33]
-  columnas.forEach((x, i) => {
-    let y = 0
-    while (y < ALTO && !dentro(x, y)) y++
-    const inclinacion = Math.sign(x - CX)
-    const largo = 3 + (i % 2)
-    for (let k = 1; k <= largo; k++) {
-      const px = x + Math.round((inclinacion * k) / 2)
-      poner(px, y - k, PESTANAS[i])
-    }
-  })
-
-  return { ancho: ANCHO, alto: ALTO, pixeles: [...mapa.values()] }
-}
-
-export const OJO = calcular()
+  return tiras
+})

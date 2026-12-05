@@ -75,6 +75,11 @@ De ahí salen las reglas:
   repos de GitHub (`lib/github.js`, un día de caché; con `GITHUB_TOKEN` usa GraphQL,
   sin él el calendario público) y el total de entradas. Si GitHub falla, su panel
   no sale y la portada sigue.
+- El currículum (`/curriculum-vitae/`) tampoco sale ya de WordPress: está en `lib/cv.js`
+  y toma de `lib/portfolio.js` la persona, las capacidades y los proyectos. Tiene su
+  Markdown en `/curriculum-vitae/index.md` y sustituye a la página vieja en
+  `/llms-full.txt`. La página de WordPress (id 590, plugin Resume Builder) sigue
+  existiendo, pero no se usa.
 - El listado del blog está en `/blog/` y `/blog/page/N/`. El resto de direcciones
   son las del blog antiguo y no se tocan, por lo indexado: `/<slug>/`,
   `/category/<slug>/`, `/tag/<slug>/` y `/feed/`. `/page/N/` lleva con un 301 a
@@ -83,12 +88,18 @@ De ahí salen las reglas:
   espacios de trabajo como niri, ventanas con borde fino y la del foco en verde
   (#9BFF7F), paneles al estilo de Grafana. Fira Code para lo «de terminal» e Inter
   para leer. Ocupa todo el ancho; solo el texto de las entradas se limita a 72ch.
-  El ojo en píxeles de la ficha se genera en `lib/ojo.js`. El Guru Meditation sigue
+  El ojo de la ficha (`lib/ojo.js`) es un ojo pintado pasado a píxeles (48 × 36).
+  El favicon (`app/icon.png` y `app/apple-icon.png`) sale de ahí con
+  `node scripts/icono.mjs`. El Guru Meditation sigue
   solo en la página 404.
 - Google Analytics 4 (`G-K9SH40W4GY`) solo carga si el visitante acepta en el aviso
   (`components/Analitica.jsx`). Search Console se verifica con
   `public/google0ac0168ea35fcffb.html`, el fichero que puso Site Kit: no borrarlo.
-- Para modelos de lenguaje: `/llms.txt`, `/llms-full.txt` y `/<slug>/index.md`.
+- SEO y GEO: la persona va en schema.org con un `@id` fijo (`/#persona`, `personaLD()` en
+  `lib/portfolio.js`) que comparten portada, CV y autor de las entradas. La imagen
+  para redes la genera `app/opengraph-image.jsx`. Para modelos de lenguaje:
+  `/llms.txt` (empieza por el autor y sus proyectos), `/llms-full.txt`,
+  `/<slug>/index.md` y `/curriculum-vitae/index.md`.
 - Hay entradas desde 2004 (las de 2004-2006 rescatadas del Mambo de old.tapiasbravo.com), con shortcodes viejos: `[youtube]` se convierte en
   `lib/contenido.js` y los de CodeColorer los pinta el plugin.
 

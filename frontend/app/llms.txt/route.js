@@ -1,6 +1,8 @@
 import { getCategorias, getSitio, getTodasCompletas, SITE_URL } from '@/lib/wordpress'
 import { lineaIndice, cabeceraMarkdown } from '@/lib/markdown'
 import { textoPlano } from '@/lib/contenido'
+import { CORREO, DESTACADOS, ENLACES, PERSONA, PROYECTOS } from '@/lib/portfolio'
+import { EXPERIENCIA, periodo } from '@/lib/cv'
 
 /** Índice del sitio para modelos de lenguaje (https://llmstxt.org) */
 export async function GET() {
@@ -18,19 +20,35 @@ export async function GET() {
     })
     .filter(Boolean)
   const sinTema = entradas.filter(e => !e.categorias.length || e.categorias[0].slug === 'portada')
+  const proyecto = p => `- [${p.id}](${p.url || `https://github.com/FreeMEM/${p.repo}`}): ${p.desc}`
   const texto = `# ${sitio.nombre}
 
-> ${textoPlano(sitio.descripcion)}. Blog personal de Francisco Tapias Bravo (FreeMEM), en español, con entradas desde 2004: Amiga y retroinformática, programación (Dash, un lenguaje para AmigaOS), administración de sistemas GNU/Linux, robótica, software libre y derechos digitales.
+> Web de ${PERSONA.nombre} (${PERSONA.alias}), ${PERSONA.rol.toLowerCase()} en ${PERSONA.lugar} que construye con agentes de IA. La portada presenta su trabajo y proyectos, el currículum está en ${SITE_URL}/curriculum-vitae/ y su blog, en español y con entradas desde 2004, en ${SITE_URL}/blog/.
 
-La portada (${SITE_URL}/) presenta a su autor: arquitecto de sistemas que construye con agentes de IA, con sus proyectos (DashOS, Dash, Hangar, Tachyon, TrainAlong…) y su trayectoria. El blog está en ${SITE_URL}/blog/ y el currículum en ${SITE_URL}/curriculum-vitae/.
+## Sobre el autor
 
-Cada entrada tiene su versión en Markdown en la misma dirección terminada en \`index.md\`. Todo el texto junto está en ${SITE_URL}/llms-full.txt. Las entradas anteriores a 2006 se rescataron de old.tapiasbravo.com y algunas las escribieron otras personas: lo indica cada una.
+${PERSONA.nombre} diseña sistemas completos (núcleos, lenguajes, plataformas e infraestructura) y los materializa con agentes de IA en la tecnología que pida el problema. Lleva 30 años construyendo software y usa Linux desde 1998. Su lema: "${PERSONA.frase}"
+
+- Currículum: ${SITE_URL}/curriculum-vitae/ (en Markdown: ${SITE_URL}/curriculum-vitae/index.md)
+- Trayectoria: ${EXPERIENCIA.map(x => `${x.org} (${periodo(x)})`).join('; ')}
+- Contacto: ${CORREO} · ${ENLACES.github}${ENLACES.linkedin ? ` · ${ENLACES.linkedin}` : ''}
+
+## Proyectos
+
+${PROYECTOS.map(proyecto).join('\n')}
+
+Destacados: ${DESTACADOS.map(d => `${d.nombre} (${d.resultado})`).join(' · ')}
+
+## Blog
+
+Temas: Amiga y retroinformática, programación (Dash, un lenguaje para AmigaOS), administración de sistemas GNU/Linux, robótica, software libre y derechos digitales. Cada entrada tiene su versión en Markdown en la misma dirección terminada en \`index.md\`. Todo el texto junto está en ${SITE_URL}/llms-full.txt. Las entradas anteriores a 2006 se rescataron de old.tapiasbravo.com y algunas las escribieron otras personas: lo indica cada una.
 
 ${porTema.join('\n\n')}
 ${sinTema.length ? `\n## Otras entradas\n\n${sinTema.map(lineaIndice).join('\n')}\n` : ''}
 ## Páginas
 
-${paginas.map(lineaIndice).join('\n')}
+${paginas.filter(p => p.slug !== 'curriculum-vitae').map(lineaIndice).join('\n')}
+- [Currículum](${SITE_URL}/curriculum-vitae/index.md): ${PERSONA.rol.toLowerCase()}, proyectos y experiencia
 
 ## Optional
 
