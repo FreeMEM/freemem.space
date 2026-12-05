@@ -83,9 +83,9 @@ De ahí salen las reglas:
   espacios de trabajo como niri, ventanas con borde fino y la del foco en verde
   (#9BFF7F), paneles al estilo de Grafana. Fira Code para lo «de terminal» e Inter
   para leer. Ocupa todo el ancho; solo el texto de las entradas se limita a 72ch.
-  El ojo de la ficha (`lib/ojo.js`) es el del logo de Gestión Experta, en vectorial
-  y con sus colores. El favicon (`app/icon.svg` y `app/apple-icon.png`) sale de ahí
-  con `node scripts/icono.mjs`. El Guru Meditation sigue
+  El ojo de la ficha (`lib/ojo.js`) es un ojo pintado pasado a píxeles (48 × 36).
+  El favicon (`app/icon.png` y `app/apple-icon.png`) sale de ahí con
+  `node scripts/icono.mjs`. El Guru Meditation sigue
   solo en la página 404.
 - Google Analytics 4 (`G-K9SH40W4GY`) solo carga si el visitante acepta en el aviso
   (`components/Analitica.jsx`). Search Console se verifica con

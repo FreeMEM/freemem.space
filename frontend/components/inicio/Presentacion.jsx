@@ -1,25 +1,17 @@
 import Link from 'next/link'
 import { FICHA, PERSONA } from '@/lib/portfolio'
-import { OJO } from '@/lib/ojo'
+import { OJO, TIRAS } from '@/lib/ojo'
 
 // Los colores de la terminal, para los iconos de la ficha y la fila de puntos
 const PALETA = ['#ff7272', '#9bff7f', '#ffe372', '#7fd4ff', '#c48cff', '#5fe0d0', '#f2f2f2', '#7a7a7a']
 const ICONOS = ['◆', '▲', '■', '▶', '●', '◈', '◷', '✦', '⌂', '◉']
 
-/** El ojo de FreeMEM, el del logo de Gestión Experta */
-function Ojo() {
+/** El ojo de FreeMEM en píxeles, como el sprite que acompaña a un fastfetch */
+function Sprite() {
   return (
-    <svg className="ficha__sprite" viewBox={OJO.viewBox} aria-hidden="true">
-      {OJO.formas.map(f => (
-        <path
-          key={f.d}
-          d={f.d}
-          fill={f.fill}
-          stroke={f.stroke}
-          strokeWidth={f.stroke ? 10 : undefined}
-          strokeLinejoin={f.stroke ? 'round' : undefined}
-          transform={f.transform}
-        />
+    <svg className="ficha__sprite" viewBox={`0 0 ${OJO.ancho} ${OJO.alto}`} shapeRendering="crispEdges" aria-hidden="true">
+      {TIRAS.map(([x, y, largo, c]) => (
+        <rect key={`${x},${y}`} x={x} y={y} width={largo + 0.02} height="1.02" fill={c} />
       ))}
     </svg>
   )
@@ -60,7 +52,7 @@ export default function Presentacion() {
           <span>1/2</span>
         </div>
         <div className="ventana__cuerpo ficha">
-          <Ojo />
+          <Sprite />
           <div className="ficha__datos">
             <p className="ficha__usuario">
               <span className="acento">freemem</span>@<span className="acento">freemem.space</span>

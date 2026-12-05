@@ -1,50 +1,91 @@
 /**
- * El ojo de FreeMEM: el del logo de Gestión Experta, tal cual, en vectorial.
- * Las formas y colores salen de gestionexperta_logo_alone.svg (Inkscape) sin tocar;
- * el viewBox recorta solo el ojo.
+ * El ojo de FreeMEM en píxeles, al estilo de los sprites que pinta una terminal
+ * junto al fastfetch. Sale de un ojo pintado al óleo, reducido a 48 × 36
+ * con 23 colores.
+ *
+ * OJO = { ancho, alto, pixeles: [{ x, y, c }] }. TIRAS une los píxeles seguidos
+ * del mismo color en una sola tira, para que el SVG pese poco.
  */
 
-const GIRO = 'matrix(0.98656507,0.16336882,-0.16336882,0.98656507,47.346394,-686.33267)'
-const GRIS = '#7c7c7c'
+const PALETA = {
+  a: '#231108',
+  b: '#2f160a',
+  c: '#512913',
+  d: '#5f311c',
+  e: '#6f3317',
+  f: '#754120',
+  g: '#764629',
+  h: '#775845',
+  i: '#884826',
+  j: '#893919',
+  k: '#934d27',
+  l: '#945430',
+  m: '#98694d',
+  n: '#9c623b',
+  o: '#a45633',
+  p: '#a76a46',
+  q: '#b07552',
+  r: '#b5815a',
+  s: '#b8896c',
+  t: '#c37a5c',
+  u: '#c5865b',
+  v: '#c78f70',
+  w: '#cd9f88',
+}
+
+const MAPA = [
+  'qqqqqqqqqqqqqqpppnnnlliillllnnnnnllllllnnppppppp',
+  'qqqqqqqqppqqpppnliggdddddfffffgglnnnnnnpnnpppppp',
+  'qqqqqpppppnnnlgffddccbbbbbbbbbbbccflnnppppnpppqq',
+  'qqppppppnllgfdccbbbbaaabbbbbbbbbbbbccgnpqqpppppq',
+  'qppnnnnlggdccbbaaaaaaaaaabbbbbbbbbbbbbcfnqqqpppp',
+  'pppnnnigfcbaaaaaaaaaaabbbbbcccccddddcccbcgnqqppp',
+  'ppnnlggdcbaaaaaaaabbbbbbcccddefgiiiigffedcdgpppp',
+  'pnllgdcbaaaaaaaabbccccccdfgillnnnmpppnlkgffdlpqp',
+  'nlfdcbbaaaaaaabccccddefgilllnnnnpppqqqppnnlllnpp',
+  'lfdbbbbaaaaabbccddefiiillllnnnnnnppppqqqqpppnnpp',
+  'iecbbaaaaabbccddefiikklkkkkllllnnnnpppqqqqqqqppp',
+  'idcbbaaaabcddeeeefiiiiikkkikklllnnnppppqqqqqqqpp',
+  'fcbbbaabbceeeeeeeeeeejiiiiiiiiikllnnpppqqqqqqqqp',
+  'fcbbbabbcefeeeedcdeeeeeeeeejiiiiiillnnpppqqqqqqq',
+  'ecbbbbcdfiieeedcccccccccccccceejiikkklnpppqqqqqq',
+  'ebbbcdfiiijeeecccdflnqqqqqpngccceiikkkllnpqqqqqq',
+  'iccdflkkkieeeddeinpqtuvvvsvvvsqldceikkkklnpqqqqq',
+  'ligillkkieeeedfnqqqtttvvvqwwvvvtpieeiikkilnpqqqq',
+  'nnnnookkjeedeipqqqpqttvuqmsswwsvtpokiiiiiilnpqqq',
+  'ppppokkjjeeeipqqpqpgpgdcbbbbcdgppppookiiiiiilnpq',
+  'qqqpokijjeeeoooolidbbbbbaabbbaabbdikooliiiffilnn',
+  'ruuqolkkjeejkokfcbccdcbbbbbhgcbabccbcefiiifefgii',
+  'uuutpooojejjjjdcdggddbbccbabaabbbcgdbbdeeeeeeeef',
+  'vuuuqnoojjjjjcbdgmmggbbccbaaaabbbclgcceffeeeeeef',
+  'vvuuqppokkjjdbdgmqqmmcbeebbbbbcbbgmldgiiffeeedef',
+  'vvvuuqqpokjdccgmqssssgbejeccccebcmhdfiinmlifeeeg',
+  'vuvvvvsqojeccdlprsvwwsgcejjjjjccggfekkknqqmligil',
+  'vuuvvvspojdeijlprssvwwsmcceeecdgffikkknqqqqpnnnq',
+  'uuuursqokkjjijkpqssvwwwwsmhggmmmnokkklptsssqqqqr',
+  'uuurrqnllliedeioqrvwwwwwwwwsmhmnookkinqsvsssstss',
+  'rrqqppnlnpnkeefilmrrssssqmhgglooookklqrsvsvvvsss',
+  'qqqpppnnppnliijedigiglllgillkloookklqrsvvvwwvvvs',
+  'qppppqqqrqplijjjjiiiiiiifiijikikknnqrsvvvwwwwwww',
+  'qqppqqrsssqpifjjjjjjjijeeeeejjiinqrssvvwwwwwwwww',
+  'qqqqqqrssvvspieeeeeeeeeddeeeeilmqsvvvvwwwwwwwwww',
+  'qqqqqqqqrsvvvqnfeeeeeeeeeefiinqsvvvvwwwwwwwwwwww',
+]
 
 export const OJO = {
-  viewBox: '99.5 88 165.5 94.5',
-  formas: [
-    // Párpado de abajo
-    {
-      d: 'm 226.57477,172.7053 c 22.02439,-10.81643 35.68542,-28.38959 37.79035,-45.56352 -8.34608,8.24657 -22.85021,22.51596 -35.48351,27.42997 -60.03884,23.3535 -84.99399,-9.10402 -111.38995,-21.33011 0.94601,2.50949 20.67139,25.81809 22.25085,28.16132 15.08869,22.38523 53.98785,27.43262 86.83226,11.30234 z',
-      fill: GRIS,
-    },
-    // Párpado de arriba
-    {
-      d: 'M 180.17579,88.295066 99.938216,117.27008 c 0,0 49.354434,-16.98488 154.136584,13.4893 l 5.30371,-5.97702 -79.20272,-36.487294 z',
-      fill: GRIS,
-    },
-    // Iris
-    {
-      d: 'm 311.60833,787.65295 a 26.831688,26.606211 0 1 1 -53.66338,0 26.831688,26.606211 0 1 1 53.66338,0 z',
-      fill: '#e6e6e6',
-      stroke: GRIS,
-      transform: GIRO,
-    },
-    // Brillo
-    {
-      d: 'm 299.88356,777.28101 a 14.655964,13.979534 0 1 1 -29.31192,0 14.655964,13.979534 0 1 1 29.31192,0 z',
-      fill: '#ffffff',
-      stroke: GRIS,
-      transform: GIRO,
-    },
-  ],
+  ancho: MAPA[0].length,
+  alto: MAPA.length,
+  pixeles: MAPA.flatMap((fila, y) => [...fila].map((k, x) => ({ x, y, c: PALETA[k] })).filter(p => p.c)),
 }
 
-/** El ojo como texto SVG, para generar el favicon */
-export function ojoSvg({ fondo } = {}) {
-  const [x, y, w, h] = OJO.viewBox.split(' ').map(Number)
-  const lado = w + 16
-  const vb = `${x - 8} ${y - (lado - h) / 2} ${lado} ${lado}`
-  const caja = fondo ? `<rect x="${x - 8}" y="${y - (lado - h) / 2}" width="${lado}" height="${lado}" rx="28" fill="${fondo}"/>` : ''
-  const formas = OJO.formas
-    .map(f => `<path d="${f.d}" fill="${f.fill}"${f.stroke ? ` stroke="${f.stroke}" stroke-width="10" stroke-linejoin="round"` : ''}${f.transform ? ` transform="${f.transform}"` : ''}/>`)
-    .join('')
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}">${caja}${formas}</svg>\n`
-}
+/** Las tiras [x, y, largo, color] de cada fila */
+export const TIRAS = MAPA.flatMap((fila, y) => {
+  const tiras = []
+  for (let x = 0; x < fila.length; ) {
+    let fin = x
+    while (fin + 1 < fila.length && fila[fin + 1] === fila[x]) fin++
+    if (PALETA[fila[x]]) tiras.push([x, y, fin - x + 1, PALETA[fila[x]]])
+    x = fin + 1
+  }
+  return tiras
+})
