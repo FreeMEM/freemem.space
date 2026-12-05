@@ -75,6 +75,11 @@ De ahí salen las reglas:
   repos de GitHub (`lib/github.js`, un día de caché; con `GITHUB_TOKEN` usa GraphQL,
   sin él el calendario público) y el total de entradas. Si GitHub falla, su panel
   no sale y la portada sigue.
+- El currículum (`/curriculum-vitae/`) tampoco sale ya de WordPress: está en `lib/cv.js`
+  y toma de `lib/portfolio.js` la persona, las capacidades y los proyectos. Tiene su
+  Markdown en `/curriculum-vitae/index.md` y sustituye a la página vieja en
+  `/llms-full.txt`. La página de WordPress (id 590, plugin Resume Builder) sigue
+  existiendo, pero no se usa.
 - El listado del blog está en `/blog/` y `/blog/page/N/`. El resto de direcciones
   son las del blog antiguo y no se tocan, por lo indexado: `/<slug>/`,
   `/category/<slug>/`, `/tag/<slug>/` y `/feed/`. `/page/N/` lleva con un 301 a

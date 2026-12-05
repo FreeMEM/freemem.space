@@ -1744,148 +1744,101 @@ h4 {
   padding: 0.7rem 0.9rem;
 }
 
-/* ============ CURRÍCULUM (Resume Builder) ============ */
+/* ============ CURRÍCULUM ============ */
 
-.texto--cv {
-  grid-column: 1 / -1;
-}
-
-.texto--cv ~ .indice,
-.texto--cv ~ .al-lado {
-  display: none;
-}
-
-.texto--cv .rbt-header {
-  margin-bottom: 0.5rem;
-}
-
-.texto--cv .rbt-name {
+.cv__titular {
+  margin: 0.6rem 0 0;
   font-family: var(--f-mono);
-  font-size: var(--t-4);
-  font-weight: 700;
-  line-height: 1.05;
-  letter-spacing: -0.03em;
-  color: var(--tinta);
+  font-size: clamp(1.05rem, 1.6vw, 1.4rem);
 }
 
-.texto--cv .rbt-title {
+.cv__contacto {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.5rem;
   font-family: var(--f-mono);
-  font-size: var(--t-2);
-  color: var(--acento);
+  font-size: var(--t-0);
+  color: var(--tinta-2);
+}
+
+.cv__cuerpo {
+  padding: 0 var(--margen) calc(var(--hueco) * 2);
+}
+
+.cv__presentacion {
+  font-size: 1.125rem;
+  line-height: 1.7;
+  color: var(--tinta-2);
+}
+
+.cv__presentacion p {
+  margin: 0 0 1rem;
+  max-width: 90ch;
+}
+
+.cv__presentacion .nota-shell {
+  margin: 1.25rem 0 0;
+}
+
+.cv .destacados {
+  margin-bottom: var(--hueco);
+}
+
+.cv__experiencia {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 34rem), 1fr));
+  gap: var(--hueco);
+}
+
+.cv__experiencia > li {
+  margin: 0;
+}
+
+.cv__periodo {
+  margin: 0;
+  font-family: var(--f-mono);
+  font-size: var(--t-0);
+}
+
+.cv__experiencia h3 {
+  margin: 0.35rem 0 0;
+  font-size: 1.125rem;
+  line-height: 1.4;
+}
+
+.cv__experiencia ul {
+  margin: 0.75rem 0 0;
+  padding-left: 1.1rem;
+  color: var(--tinta-2);
+  line-height: 1.6;
+}
+
+.cv__experiencia ul li + li {
   margin-top: 0.4rem;
 }
 
-.texto--cv .rbt-contact-info {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 2rem;
-  font-family: var(--f-mono);
-  font-size: 0.875rem;
-  border-bottom: 1px solid var(--linea);
-  padding-bottom: 1rem;
-  margin-bottom: 2rem;
-}
-
-.texto--cv .rbt-ci-block > div:empty {
-  display: none;
-}
-
-.texto--cv .rbt-body {
+.cv__herramientas {
+  margin: 0;
   display: grid;
-  grid-template-columns: minmax(16rem, 1fr) minmax(0, 2.4fr);
-  gap: calc(var(--hueco) * 2);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 26rem), 1fr));
+  gap: 1rem 2rem;
 }
 
-@media (max-width: 900px) {
-  .texto--cv .rbt-body {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-.texto--cv .rbt-section-heading {
+.cv__herramientas dt {
   font-family: var(--f-mono);
-  font-size: var(--t-2);
-  font-weight: 600;
-  color: var(--tinta);
-  margin: 1.5rem 0 1rem;
+  font-size: var(--t-0);
 }
 
-.texto--cv .rbt-section-heading::before {
-  content: '❯ ';
-  color: var(--acento);
-}
-
-.texto--cv .rbt-column > :first-child .rbt-section-heading,
-.texto--cv .rbt-column > :first-child:is(.rb-template-default) > .rbt-section-heading {
-  margin-top: 0;
-}
-
-.texto--cv .rb-resume-skills-block {
-  border-bottom: 1px solid var(--linea-suave);
-  padding: 0.6rem 0;
-}
-
-.texto--cv .rb-resume-skill-title {
-  font-family: var(--f-mono);
-  font-size: 0.9375rem;
-  font-weight: 600;
-  color: var(--tinta);
-}
-
-.texto--cv .rb-resume-skill-description {
-  font-size: 0.9375rem;
+.cv__herramientas dd {
+  margin: 0.25rem 0 0;
   color: var(--tinta-2);
-  line-height: 1.5;
-}
-
-.texto--cv .rb-resume-skill-rating {
-  display: flex;
-  gap: 1px;
-  margin-top: 0.25rem;
-}
-
-.texto--cv .rb-resume-skill-rating svg {
-  width: 16px;
-  height: 16px;
-}
-
-.texto--cv .rb-rating-star-whole path {
-  fill: var(--acento);
-  stroke: var(--acento);
-}
-
-.texto--cv .rbt-history-block {
-  border-left: 1px solid var(--linea);
-  padding: 0 0 1.25rem 1.25rem;
-  margin-bottom: 1.25rem;
-  max-width: var(--medida);
-}
-
-.texto--cv .rbt-history-job-degree {
-  font-family: var(--f-mono);
-  font-size: var(--t-1);
-  font-weight: 600;
-  line-height: 1.3;
-  color: var(--tinta);
-}
-
-.texto--cv .rbt-history-place-time {
-  font-family: var(--f-mono);
-  font-size: 0.8125rem;
-  color: var(--amarillo);
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 1rem;
-  margin: 0.25rem 0 0.6rem;
-}
-
-.texto--cv .rbt-history-company-school {
-  color: var(--tinta);
-  font-weight: 600;
-}
-
-.texto--cv .rbt-history-description {
-  font-size: 1rem;
+  line-height: 1.6;
 }
 
 /* ============ AVISO DE COOKIES ============ */

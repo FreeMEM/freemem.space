@@ -11,7 +11,7 @@ export const PERSONA = {
   rol: 'Arquitecto de sistemas',
   lema: 'Construyo con agentes de IA.',
   resumen:
-    'Diseño sistemas completos: núcleos, lenguajes, plataformas e infraestructura. Los materializo con agentes de IA en la tecnología que pida el problema. Detrás de cada decisión hay 30 años de Linux, redes y producción.',
+    'Diseño sistemas completos: núcleos, lenguajes, plataformas e infraestructura. Los materializo con agentes de IA en la tecnología que pida el problema. Detrás de cada decisión hay 30 años de software, Linux, redes y producción.',
   frase: 'No me especializo en un lenguaje. Me especializo en diseñar y construir sistemas.',
   lugar: 'Fuengirola, Málaga',
 }
