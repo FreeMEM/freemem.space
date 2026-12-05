@@ -10,8 +10,10 @@ export const PERSONA = {
   alias: 'FreeMEM',
   rol: 'Arquitecto de sistemas',
   lema: 'Construyo con agentes de IA.',
+  titulo: 'Software Systems Architect · AI-Native Developer',
+  areas: 'Arquitectura de sistemas · Ingeniería de software · Open source',
   resumen:
-    'Diseño sistemas completos: núcleos, lenguajes, plataformas e infraestructura. Los materializo con agentes de IA en la tecnología que pida el problema. Detrás de cada decisión hay 30 años de software, Linux, redes y producción.',
+    'Diseño sistemas de software complejos con arquitecturas modulares y tecnologías open source. Convierto ideas y requisitos en sistemas que funcionan: defino su arquitectura, sus piezas, sus protocolos, sus datos y su infraestructura. Los construyo con agentes de IA como parte del proceso de ingeniería, también en tecnologías que estoy aprendiendo. Detrás de cada decisión hay 30 años de ingeniería de software, Linux, redes y producción.',
   frase: 'No me especializo en un lenguaje. Me especializo en diseñar y construir sistemas.',
   lugar: 'Fuengirola, Málaga',
 }
@@ -19,7 +21,7 @@ export const PERSONA = {
 /** Las líneas de la ficha al estilo fastfetch */
 export const FICHA = [
   ['rol', 'arquitecto de sistemas · AI-native'],
-  ['uptime', '30+ años en software'],
+  ['uptime', '30+ años de ingeniería de software'],
   ['linux', 'desde 1998'],
   ['lenguajes', 'Rust · C · Dash · Python · TS'],
   ['infra', 'Proxmox · LXC · Docker · K8s'],
@@ -39,7 +41,7 @@ export const CORREO = 'devel@freemem.space'
 
 /** Descripción corta (menos de 160 caracteres) para buscadores y redes */
 export const DESCRIPCION =
-  'Francisco A. Tapias Bravo (FreeMEM), arquitecto de sistemas en Málaga. Diseño núcleos, lenguajes y plataformas y los construyo con agentes de IA.'
+  'Francisco A. Tapias Bravo (FreeMEM), arquitecto de sistemas de software y desarrollador AI-native: arquitecturas modulares, open source y agentes de IA.'
 
 /** Temas que domina, para los datos estructurados (knowsAbout) */
 export const TEMAS = [
@@ -70,7 +72,7 @@ export function personaLD(siteUrl) {
     '@id': `${siteUrl}/#persona`,
     name: PERSONA.nombre,
     alternateName: [PERSONA.alias, 'Francisco Tapias Bravo'],
-    jobTitle: PERSONA.rol,
+    jobTitle: [PERSONA.rol, 'Software Systems Architect', 'AI-Native Developer'],
     description: DESCRIPCION,
     email: `mailto:${CORREO}`,
     url: `${siteUrl}/`,

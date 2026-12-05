@@ -382,6 +382,14 @@ h4 {
   letter-spacing: -0.035em;
 }
 
+.heroe__areas,
+.cv__areas {
+  margin: 0.75rem 0 1.25rem;
+  font-family: var(--f-mono);
+  font-size: var(--t-0);
+  letter-spacing: 0.02em;
+}
+
 .heroe__resumen {
   max-width: 62ch;
   font-family: var(--f-texto);
