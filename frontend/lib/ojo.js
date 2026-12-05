@@ -1,121 +1,50 @@
 /**
- * El ojo de FreeMEM en píxeles, al estilo de los sprites que pinta una terminal
- * junto al fastfetch. Sale del logo de Gestión Experta (el ojo afilado), pasado a
- * una rejilla de 46 × 25 y coloreado en oscuro: el cuerpo casi negro con el borde de
- * neón (violeta a rojo), el blanco del ojo claro, el iris de fuego y la pupila
- * rasgada.
- *
- * Devuelve { ancho, alto, pixeles: [{ x, y, c }] } para pintarlo como SVG.
+ * El ojo de FreeMEM: el del logo de Gestión Experta, tal cual, en vectorial.
+ * Las formas y colores salen de gestionexperta_logo_alone.svg (Inkscape) sin tocar;
+ * el viewBox recorta solo el ojo.
  */
 
-// "#" párpado, "o" iris, "@" pupila, "." vacío
-const MAPA = [
-  '.....................###......................',
-  '..................########....................',
-  '...............#############..................',
-  '............##################................',
-  '..........######################..............',
-  '.......############################...........',
-  '....#################################.........',
-  '.....................##################.......',
-  '.....................######ooo###########.....',
-  '....................######o@@@o############...',
-  '...................#######@@@@@#####..######..',
-  '...................###o###@@@@@######........#',
-  '...................###o###o@@@o######.......##',
-  '......#............###oo#########o###......##.',
-  '......###..........###ooo#######oo###.....###.',
-  '.......###.........###oooo#####ooo###....###..',
-  '........####.......####oooooooooo###...#####..',
-  '.........#####......###oooooooooo###..#####...',
-  '..........######....####ooooooo###########....',
-  '...........#######...######oo############.....',
-  '...........#############################......',
-  '............###########################.......',
-  '.............########################.........',
-  '..............#####################...........',
-  '................#################.............',
-  '...................##########.................',
-]
+const GIRO = 'matrix(0.98656507,0.16336882,-0.16336882,0.98656507,47.346394,-686.33267)'
+const GRIS = '#7c7c7c'
 
-// Neón del borde del párpado, de izquierda a derecha
-const NEON = ['#6a2cff', '#b03cff', '#ff3fa4', '#ff2a4a', '#ff6a2a']
-// El cuerpo, casi negro con un tinte que va del violeta al granate
-const CUERPO = ['#1b0f2a', '#2a0b1c']
-// Iris de fuego: claro arriba, rojo abajo
-const FUEGO = ['#fff3a0', '#ffd23f', '#ff8a2a', '#ff3b2a', '#c4142e']
-const PUPILA = '#050505'
-// El iris, del centro al borde, y el aro oscuro que lo cierra
-const IRIS = ['#ff6a2a', '#e0203a', '#8a0e34', '#4a0726']
-const ARO = '#16040e'
-const IRIS_CENTRO = [28.5, 11.5]
-const IRIS_RADIO = 8.3
-// El blanco del ojo, con sombra bajo el párpado
-const BLANCO = { luz: '#ece7f2', sombra: '#a89fbb' }
-const NUCLEO = ['#fff7d6', '#ffcf3f']
-
-const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16))
-const aHex = rgb => '#' + rgb.map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('')
-const mezcla = (a, b, t) => aHex(hex(a).map((v, i) => v + (hex(b)[i] - v) * t))
-
-function degradado(paradas, t) {
-  const p = Math.min(paradas.length - 1.0001, Math.max(0, t * (paradas.length - 1)))
-  const i = Math.floor(p)
-  return mezcla(paradas[i], paradas[i + 1], p - i)
+export const OJO = {
+  viewBox: '99.5 88 165.5 94.5',
+  formas: [
+    // Párpado de abajo
+    {
+      d: 'm 226.57477,172.7053 c 22.02439,-10.81643 35.68542,-28.38959 37.79035,-45.56352 -8.34608,8.24657 -22.85021,22.51596 -35.48351,27.42997 -60.03884,23.3535 -84.99399,-9.10402 -111.38995,-21.33011 0.94601,2.50949 20.67139,25.81809 22.25085,28.16132 15.08869,22.38523 53.98785,27.43262 86.83226,11.30234 z',
+      fill: GRIS,
+    },
+    // Párpado de arriba
+    {
+      d: 'M 180.17579,88.295066 99.938216,117.27008 c 0,0 49.354434,-16.98488 154.136584,13.4893 l 5.30371,-5.97702 -79.20272,-36.487294 z',
+      fill: GRIS,
+    },
+    // Iris
+    {
+      d: 'm 311.60833,787.65295 a 26.831688,26.606211 0 1 1 -53.66338,0 26.831688,26.606211 0 1 1 53.66338,0 z',
+      fill: '#e6e6e6',
+      stroke: GRIS,
+      transform: GIRO,
+    },
+    // Brillo
+    {
+      d: 'm 299.88356,777.28101 a 14.655964,13.979534 0 1 1 -29.31192,0 14.655964,13.979534 0 1 1 29.31192,0 z',
+      fill: '#ffffff',
+      stroke: GRIS,
+      transform: GIRO,
+    },
+  ],
 }
 
-function calcular() {
-  const alto = MAPA.length
-  const ancho = MAPA[0].length
-  const en = (x, y) => (MAPA[y] && MAPA[y][x]) || '.'
-  const vecinos = (x, y) => [en(x - 1, y), en(x + 1, y), en(x, y - 1), en(x, y + 1)]
-  const vecinos2 = (x, y) => [en(x - 2, y), en(x + 2, y), en(x, y - 2), en(x, y + 2), en(x - 1, y - 1), en(x + 1, y + 1), en(x - 1, y + 1), en(x + 1, y - 1)]
-
-  // Dónde están el iris y la pupila, para los degradados
-  const de = k => MAPA.flatMap((f, y) => [...f].map((c, x) => (c === k ? [x, y] : null)).filter(Boolean))
-  const iris = de('o')
-  const pupila = de('@')
-  const yIris = [Math.min(...iris.map(p => p[1])), Math.max(...iris.map(p => p[1]))]
-  const xPupila = [Math.min(...pupila.map(p => p[0])), Math.max(...pupila.map(p => p[0]))]
-  const centroPupila = Math.round((xPupila[0] + xPupila[1]) / 2)
-
-  // El blanco del ojo: huecos con párpado encima y debajo en la misma columna
-  const hayArriba = (x, y) => MAPA.slice(0, y).some(f => f[x] === '#')
-  const hayAbajo = (x, y) => MAPA.slice(y + 1).some(f => f[x] === '#')
-  const blanco = (x, y) => y >= 0 && y < alto && en(x, y) === '.' && hayArriba(x, y) && hayAbajo(x, y)
-
-  const pixeles = []
-  for (let y = 0; y < alto; y++) {
-    for (let x = 0; x < ancho; x++) {
-      const k = en(x, y)
-      if (k === '.') {
-        if (blanco(x, y)) pixeles.push({ x, y, c: en(x, y - 1) === '#' ? BLANCO.sombra : BLANCO.luz })
-        continue
-      }
-      const t = x / (ancho - 1)
-      let c
-      const dIris = Math.hypot(x + 0.5 - IRIS_CENTRO[0], y + 0.5 - IRIS_CENTRO[1])
-      if (k === '#' && y >= 8 && dIris < IRIS_RADIO) {
-        c = dIris > IRIS_RADIO - 1.2 ? ARO : degradado(IRIS, dIris / IRIS_RADIO)
-      } else if (k === '#') {
-        const neon = degradado(NEON, t)
-        // Hacia fuera, borde de neón; hacia el blanco del ojo, aro oscuro
-        const fuera = (vx, vy) => en(vx, vy) === '.' && !blanco(vx, vy)
-        if ([[x - 1, y], [x + 1, y], [x, y - 1], [x, y + 1]].some(([vx, vy]) => blanco(vx, vy)) && !vecinos(x, y).some((v, i) => v === '.' && fuera(...[[x - 1, y], [x + 1, y], [x, y - 1], [x, y + 1]][i]))) c = ARO
-        else if (vecinos(x, y).includes('.')) c = neon
-        else if (vecinos2(x, y).includes('.')) c = mezcla(degradado(CUERPO, t), neon, 0.3)
-        else c = degradado(CUERPO, t)
-      } else if (k === 'o') {
-        c = degradado(FUEGO, (y - yIris[0]) / Math.max(1, yIris[1] - yIris[0]))
-      } else {
-        // Pupila rasgada en vertical sobre un núcleo encendido
-        c = x === centroPupila ? PUPILA : degradado(NUCLEO, Math.abs(x - centroPupila) / 3)
-      }
-      pixeles.push({ x, y, c })
-    }
-  }
-
-  return { ancho, alto, pixeles }
+/** El ojo como texto SVG, para generar el favicon */
+export function ojoSvg({ fondo } = {}) {
+  const [x, y, w, h] = OJO.viewBox.split(' ').map(Number)
+  const lado = w + 16
+  const vb = `${x - 8} ${y - (lado - h) / 2} ${lado} ${lado}`
+  const caja = fondo ? `<rect x="${x - 8}" y="${y - (lado - h) / 2}" width="${lado}" height="${lado}" rx="28" fill="${fondo}"/>` : ''
+  const formas = OJO.formas
+    .map(f => `<path d="${f.d}" fill="${f.fill}"${f.stroke ? ` stroke="${f.stroke}" stroke-width="10" stroke-linejoin="round"` : ''}${f.transform ? ` transform="${f.transform}"` : ''}/>`)
+    .join('')
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}">${caja}${formas}</svg>\n`
 }
-
-export const OJO = calcular()

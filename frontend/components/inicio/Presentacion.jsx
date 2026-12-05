@@ -6,12 +6,20 @@ import { OJO } from '@/lib/ojo'
 const PALETA = ['#ff7272', '#9bff7f', '#ffe372', '#7fd4ff', '#c48cff', '#5fe0d0', '#f2f2f2', '#7a7a7a']
 const ICONOS = ['◆', '▲', '■', '▶', '●', '◈', '◷', '✦', '⌂', '◉']
 
-/** El ojo de FreeMEM en píxeles, como el sprite que acompaña a un fastfetch */
-function Sprite() {
+/** El ojo de FreeMEM, el del logo de Gestión Experta */
+function Ojo() {
   return (
-    <svg className="ficha__sprite" viewBox={`0 0 ${OJO.ancho} ${OJO.alto}`} shapeRendering="crispEdges" aria-hidden="true">
-      {OJO.pixeles.map(p => (
-        <rect key={`${p.x},${p.y}`} x={p.x} y={p.y} width="1.02" height="1.02" fill={p.c} />
+    <svg className="ficha__sprite" viewBox={OJO.viewBox} aria-hidden="true">
+      {OJO.formas.map(f => (
+        <path
+          key={f.d}
+          d={f.d}
+          fill={f.fill}
+          stroke={f.stroke}
+          strokeWidth={f.stroke ? 10 : undefined}
+          strokeLinejoin={f.stroke ? 'round' : undefined}
+          transform={f.transform}
+        />
       ))}
     </svg>
   )
@@ -52,7 +60,7 @@ export default function Presentacion() {
           <span>1/2</span>
         </div>
         <div className="ventana__cuerpo ficha">
-          <Sprite />
+          <Ojo />
           <div className="ficha__datos">
             <p className="ficha__usuario">
               <span className="acento">freemem</span>@<span className="acento">freemem.space</span>
