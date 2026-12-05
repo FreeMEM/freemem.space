@@ -1,16 +1,22 @@
 import Link from 'next/link'
 import { textoPlano } from '@/lib/contenido'
+import { ENLACES } from '@/lib/portfolio'
 import EnlaceCookies from './EnlaceCookies'
 
 export default function Pie({ sitio, categorias }) {
   return (
-    <footer className="pie">
+    <footer id="contacto" className="pie">
       <div>
-        <h2>{sitio.nombre}</h2>
-        <p>{textoPlano(sitio.descripcion)}. Lo escribe Francisco Tapias Bravo desde 2006.</p>
+        <h2 className="orden">contacto</h2>
+        <ul>
+          <li><a href={ENLACES.github}>github.com/FreeMEM</a></li>
+          {ENLACES.linkedin && <li><a href={ENLACES.linkedin}>LinkedIn</a></li>}
+          <li><a href="/feed/">/feed/ · RSS</a></li>
+          <li><a href="/llms.txt">/llms.txt · para modelos</a></li>
+        </ul>
       </div>
       <div>
-        <h2>Temas</h2>
+        <h2 className="orden">ls /category/</h2>
         <ul>
           {categorias.filter(c => c.slug !== 'portada').slice(0, 8).map(c => (
             <li key={c.id}>
@@ -20,18 +26,20 @@ export default function Pie({ sitio, categorias }) {
         </ul>
       </div>
       <div>
-        <h2>El sitio</h2>
+        <h2 className="orden">el sitio</h2>
         <ul>
           <li><Link href="/la-bitacora-de-freemem/">Acerca de FreeMEM</Link></li>
           <li><Link href="/curriculum-vitae/">Currículum</Link></li>
-          <li><a href="https://github.com/FreeMEM">GitHub</a></li>
-          <li><a href="/feed/">RSS</a></li>
           <li><Link href="/aviso-legal/">Aviso legal</Link></li>
           <li><Link href="/politica-de-privacidad/">Privacidad</Link></li>
           <li><Link href="/politica-de-cookies/">Cookies</Link></li>
           <li><EnlaceCookies /></li>
         </ul>
       </div>
+      <p className="pie__firma">
+        {textoPlano(sitio.descripcion)}. Next.js y WordPress headless, servido desde un contenedor de Proxmox.{' '}
+        <a href="https://github.com/FreeMEM/freemem.space">Código de esta web</a>.
+      </p>
     </footer>
   )
 }

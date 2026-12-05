@@ -37,6 +37,9 @@ services:
       - WORDPRESS_API_URL=http://nginx:8081/wp-json
       - NEXT_PUBLIC_SITE_URL=${WP_HOME:-https://freemem.space}
       - REVALIDATE_SECRET=${REVALIDATE_SECRET}
+      # Opcional: token de GitHub sin permisos para las contribuciones de la portada.
+      # Sin él se lee el calendario público (ver frontend/lib/github.js).
+      - GITHUB_TOKEN=${GITHUB_TOKEN:-}
     networks:
       - backend
 

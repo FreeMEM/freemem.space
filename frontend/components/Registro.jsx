@@ -1,26 +1,33 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { formatoDiaMes, resumen, textoPlano } from '@/lib/contenido'
+import { resumen, textoPlano } from '@/lib/contenido'
 
 function Apunte({ e }) {
   const href = `/${e.slug}/`
   return (
     <li className="apunte">
-      {e.imagen && (
-        <Link href={href} className="apunte__imagen" tabIndex={-1} aria-hidden="true">
-          <Image src={e.imagen.src} fill sizes="(max-width: 640px) 100vw, (max-width: 1400px) 40vw, 26rem" alt="" />
-        </Link>
-      )}
-      <div className="apunte__meta">
-        <time dateTime={e.fecha}>{formatoDiaMes(e.fecha)}</time>
-        {e.categorias.slice(0, 2).map(c => (
-          <span key={c.id}>{c.nombre}</span>
-        ))}
+      {/* Fuera del tabulador y del lector: el enlace del título lleva al mismo sitio.
+          Las entradas sin imagen (muchas del archivo antiguo) muestran su tema. */}
+      <Link href={href} className="apunte__imagen" tabIndex={-1} aria-hidden="true">
+        {e.imagen ? (
+          <Image src={e.imagen.src} fill sizes="(max-width: 700px) 100vw, (max-width: 1400px) 40vw, 28rem" alt="" />
+        ) : (
+          <span className="apunte__sin-imagen">{e.categorias[0]?.nombre || 'bitácora'}</span>
+        )}
+      </Link>
+      <div className="apunte__cuerpo">
+        <div className="apunte__meta">
+          <time dateTime={e.fecha}>{e.fecha.slice(0, 10)}</time>
+          {e.categorias.slice(0, 2).map(c => (
+            <span key={c.id}>[{c.nombre}]</span>
+          ))}
+          <span>{href}</span>
+        </div>
+        <h3>
+          <Link href={href}>{textoPlano(e.titulo)}</Link>
+        </h3>
+        <p>{resumen(e.extracto)}</p>
       </div>
-      <h3>
-        <Link href={href}>{textoPlano(e.titulo)}</Link>
-      </h3>
-      <p>{resumen(e.extracto)}</p>
     </li>
   )
 }
