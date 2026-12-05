@@ -1,27 +1,13 @@
-import Link from 'next/link'
-import Temas from './Temas'
+import Escritorios from './Escritorios'
 
-/** «La bitácora de FreeMEM by Francisco Tapias Bravo»: la firma va aparte y más fina */
-function Marca({ nombre }) {
-  const [titulo, firma] = nombre.split(/\s+(?=by\s)/)
+/** La barra de arriba, como la de un escritorio de mosaico */
+export default function Cabecera() {
   return (
-    <Link href="/" className="marca">
-      {titulo}
-      {firma && <span> {firma}</span>}
-    </Link>
-  )
-}
-
-export default function Cabecera({ sitio }) {
-  return (
-    <header className="cabecera">
-      <div className="cabecera__marca">
-        <Marca nombre={sitio.nombre} />
-        {sitio.descripcion && <p className="lema">{sitio.descripcion}</p>}
-      </div>
-      <Temas enlaces={sitio.menu} />
+    <header className="barra">
+      <Escritorios />
       <form className="busqueda" action="/buscar/" role="search">
-        <input type="search" name="q" placeholder="Buscar en la bitácora" aria-label="Buscar en la bitácora" />
+        <label htmlFor="buscar-barra">grep</label>
+        <input id="buscar-barra" type="search" name="q" placeholder="buscar en la bitácora" />
       </form>
     </header>
   )

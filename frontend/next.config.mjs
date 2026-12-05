@@ -53,7 +53,10 @@ const nextConfig = {
   },
   async redirects() {
     return [
-      { source: '/author/:slug*', destination: '/', permanent: true },
+      // La portada es el portfolio y el listado del blog vive en /blog/: las páginas
+      // viejas del listado (/page/N/) llevan a su sitio nuevo con un 301
+      { source: '/page/:n(\\d+)', destination: '/blog/page/:n/', statusCode: 301 },
+      { source: '/author/:slug*', destination: '/blog/', permanent: true },
       { source: '/comments/feed', destination: '/feed/', permanent: true },
       { source: '/wp-sitemap.xml', destination: '/sitemap.xml', permanent: true },
     ]

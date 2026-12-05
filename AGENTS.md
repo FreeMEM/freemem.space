@@ -1,7 +1,8 @@
 # freemem.space
 
-La bitácora de FreeMEM (Francisco Tapias Bravo). WordPress headless como gestor de
-contenido y Next.js como web pública. Mismo patrón que
+La web de FreeMEM (Francisco Tapias Bravo): la portada es su portfolio y la bitácora
+vive en `/blog/`. WordPress headless como gestor de contenido y Next.js como web
+pública. Mismo patrón que
 [commodore-malacca-club](https://github.com/FreeMEM/commodore-malacca-club).
 
 ## Dónde corre
@@ -69,11 +70,21 @@ De ahí salen las reglas:
 
 - Las páginas se generan al pedirlas. Las respuestas de WordPress se cachean cinco
   minutos con la etiqueta `wp`, y `/api/revalidate` la invalida cuando WordPress avisa.
-- Las direcciones son las del blog antiguo: `/<slug>/`, `/category/<slug>/`,
-  `/tag/<slug>/`, `/page/N/` y `/feed/`. `trailingSlash` está activado por eso.
-- Diseño: azul (#0055AA) y naranja (#FF8800) del Workbench 1.3. Titulares en
-  Bricolage Grotesque y texto en Literata. Las copper bars de la portada son el único
-  adorno, y el Guru Meditation solo sale en la página 404.
+- La portada (`/`) es el portfolio. Sus textos, proyectos y trayectoria están en
+  `lib/portfolio.js`, no en WordPress. Las cifras salen en vivo: contribuciones y
+  repos de GitHub (`lib/github.js`, un día de caché; con `GITHUB_TOKEN` usa GraphQL,
+  sin él el calendario público) y el total de entradas. Si GitHub falla, su panel
+  no sale y la portada sigue.
+- El listado del blog está en `/blog/` y `/blog/page/N/`. El resto de direcciones
+  son las del blog antiguo y no se tocan, por lo indexado: `/<slug>/`,
+  `/category/<slug>/`, `/tag/<slug>/` y `/feed/`. `/page/N/` lleva con un 301 a
+  `/blog/page/N/` (`next.config.mjs`). `trailingSlash` está activado por eso.
+- Diseño (desde el 05/12/2026): escritorio Linux de mosaico, solo oscuro. Barra de
+  espacios de trabajo como niri, ventanas con borde fino y la del foco en verde
+  (#9BFF7F), paneles al estilo de Grafana. Fira Code para lo «de terminal» e Inter
+  para leer. Ocupa todo el ancho; solo el texto de las entradas se limita a 72ch.
+  El ojo en píxeles de la ficha se genera en `lib/ojo.js`. El Guru Meditation sigue
+  solo en la página 404.
 - Google Analytics 4 (`G-K9SH40W4GY`) solo carga si el visitante acepta en el aviso
   (`components/Analitica.jsx`). Search Console se verifica con
   `public/google0ac0168ea35fcffb.html`, el fichero que puso Site Kit: no borrarlo.

@@ -12,7 +12,7 @@ export default function NoEncontrado() {
       <h1>Esta página no está</h1>
       <p>
         Puede que la entrada cambiara de nombre o que el enlace esté mal escrito. Busca en la bitácora o{' '}
-        <Link href="/">vuelve a la portada</Link>.
+        <Link href="/blog/">vuelve a la bitácora</Link>.
       </p>
       <form className="busqueda busqueda--grande" action="/buscar/" role="search">
         <input type="search" name="q" placeholder="Buscar en la bitácora" aria-label="Buscar en la bitácora" />

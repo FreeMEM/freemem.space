@@ -22,6 +22,8 @@ export async function GET() {
 
 > ${textoPlano(sitio.descripcion)}. Blog personal de Francisco Tapias Bravo (FreeMEM), en español, con entradas desde 2004: Amiga y retroinformática, programación (Dash, un lenguaje para AmigaOS), administración de sistemas GNU/Linux, robótica, software libre y derechos digitales.
 
+La portada (${SITE_URL}/) presenta a su autor: arquitecto de sistemas que construye con agentes de IA, con sus proyectos (DashOS, Dash, Hangar, Tachyon, TrainAlong…) y su trayectoria. El blog está en ${SITE_URL}/blog/ y el currículum en ${SITE_URL}/curriculum-vitae/.
+
 Cada entrada tiene su versión en Markdown en la misma dirección terminada en \`index.md\`. Todo el texto junto está en ${SITE_URL}/llms-full.txt. Las entradas anteriores a 2006 se rescataron de old.tapiasbravo.com y algunas las escribieron otras personas: lo indica cada una.
 
 ${porTema.join('\n\n')}

@@ -1,8 +1,19 @@
 import { permanentRedirect } from 'next/navigation'
-import Listado from '@/components/Listado'
 import DatosEstructurados from '@/components/DatosEstructurados'
-import { getSitio, SITE_URL } from '@/lib/wordpress'
+import Presentacion from '@/components/inicio/Presentacion'
+import Metricas from '@/components/inicio/Metricas'
+import Proyectos from '@/components/inicio/Proyectos'
+import { Capacidades, Trayectoria, UltimasEntradas } from '@/components/inicio/Carrera'
+import { getEntradas, getSitio, SITE_URL } from '@/lib/wordpress'
+import { getContribuciones, getReposActivos } from '@/lib/github'
+import { CAPACIDADES, ENLACES, PERSONA } from '@/lib/portfolio'
 import { textoPlano } from '@/lib/contenido'
+
+export const metadata = {
+  title: { absolute: `${PERSONA.nombre} · ${PERSONA.rol} · FreeMEM` },
+  description: `${PERSONA.rol}. ${PERSONA.lema} ${PERSONA.resumen}`,
+  alternates: { canonical: `${SITE_URL}/` },
+}
 
 const API_URL = process.env.WORDPRESS_API_URL || 'http://localhost:8080/wp-json'
 
@@ -24,7 +35,12 @@ export default async function Inicio({ searchParams }) {
     if (slug) permanentRedirect(`/${slug}/`)
   }
 
-  const sitio = await getSitio()
+  const [sitio, ultimas, contribuciones, repos] = await Promise.all([
+    getSitio(),
+    getEntradas({ porPagina: 5 }),
+    getContribuciones(),
+    getReposActivos(),
+  ])
   const ld = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -37,18 +53,33 @@ export default async function Inicio({ searchParams }) {
         potentialAction: { '@type': 'SearchAction', target: `${SITE_URL}/buscar/?q={q}`, 'query-input': 'required name=q' },
       },
       {
-        '@type': 'Person',
-        name: 'Francisco Tapias Bravo',
-        alternateName: 'FreeMEM',
-        url: SITE_URL,
-        sameAs: ['https://github.com/FreeMEM'],
+        '@type': 'ProfilePage',
+        url: `${SITE_URL}/`,
+        mainEntity: {
+          '@type': 'Person',
+          name: 'Francisco Tapias Bravo',
+          alternateName: 'FreeMEM',
+          jobTitle: PERSONA.rol,
+          description: PERSONA.resumen,
+          url: SITE_URL,
+          homeLocation: { '@type': 'Place', name: PERSONA.lugar },
+          knowsAbout: CAPACIDADES.map(([nombre]) => nombre),
+          sameAs: Object.values(ENLACES).filter(Boolean),
+        },
       },
     ],
   }
   return (
-    <>
+    <div className="inicio">
       <DatosEstructurados datos={ld} />
-      <Listado conPortada />
-    </>
+      <Presentacion />
+      <Metricas contribuciones={contribuciones} repos={repos} entradas={ultimas.total} />
+      <Proyectos />
+      <Capacidades />
+      <div className="dos-columnas">
+        <Trayectoria />
+        <UltimasEntradas entradas={ultimas.entradas} total={ultimas.total} />
+      </div>
+    </div>
   )
 }

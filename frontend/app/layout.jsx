@@ -1,13 +1,13 @@
-import { Bricolage_Grotesque, Literata, JetBrains_Mono } from 'next/font/google'
+import { Fira_Code, Inter } from 'next/font/google'
 import Cabecera from '@/components/Cabecera'
 import Pie from '@/components/Pie'
 import Analitica from '@/components/Analitica'
 import { getCategorias, getSitio, SITE_URL } from '@/lib/wordpress'
 import './globals.css'
 
-const bricolage = Bricolage_Grotesque({ subsets: ['latin'], display: 'swap', variable: '--font-bricolage' })
-const literata = Literata({ subsets: ['latin'], display: 'swap', variable: '--font-literata' })
-const jetbrains = JetBrains_Mono({ subsets: ['latin'], display: 'swap', variable: '--font-jetbrains' })
+// Monoespaciada para todo lo que es «de terminal»; Inter para leer de corrido
+const fira = Fira_Code({ subsets: ['latin'], display: 'swap', variable: '--font-fira' })
+const inter = Inter({ subsets: ['latin'], display: 'swap', variable: '--font-inter' })
 
 export async function generateMetadata() {
   const sitio = await getSitio()
@@ -26,16 +26,17 @@ export async function generateMetadata() {
 export const dynamic = 'force-dynamic'
 
 export const viewport = {
-  themeColor: '#0055aa',
+  themeColor: '#0e0e0e',
+  colorScheme: 'dark',
 }
 
 export default async function RootLayout({ children }) {
   const [sitio, categorias] = await Promise.all([getSitio(), getCategorias()])
   return (
-    <html lang="es" className={`${bricolage.variable} ${literata.variable} ${jetbrains.variable}`}>
+    <html lang="es" className={`${fira.variable} ${inter.variable}`}>
       <body>
         <a className="saltar" href="#contenido">Saltar al contenido</a>
-        <Cabecera sitio={sitio} />
+        <Cabecera />
         <main id="contenido">{children}</main>
         <Pie sitio={sitio} categorias={categorias} />
         <Analitica />
