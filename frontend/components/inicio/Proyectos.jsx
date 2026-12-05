@@ -19,9 +19,9 @@ export function Unidades() {
         <tbody>
           {PROYECTOS.map(p => (
             <tr key={p.id}>
-              <td>{enlace(p) ? <a href={enlace(p)}>{p.id}</a> : p.id}</td>
+              <td translate="no">{enlace(p) ? <a href={enlace(p)}>{p.id}</a> : p.id}</td>
               <td className="tenue">{p.capa}</td>
-              <td>{p.stack}</td>
+              <td translate="no">{p.stack}</td>
               <td className={`estado estado--${p.estado}`}>● {ESTADOS[p.estado]}</td>
               <td className="unidades__desc">{p.desc}</td>
             </tr>
@@ -64,7 +64,7 @@ export function Destacados() {
 export default function Proyectos() {
   return (
     <section id="proyectos" className="seccion" aria-labelledby="proyectos-titulo">
-      <h2 id="proyectos-titulo" className="orden">
+      <h2 id="proyectos-titulo" className="orden" translate="no">
         systemctl list-units --type=proyecto
       </h2>
       <Unidades />

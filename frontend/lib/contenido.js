@@ -129,7 +129,8 @@ export function prepararContenido(html) {
     indice.push({ id, texto, nivel: Number(nivel) })
     return `<h${nivel}${attrs.replace(/\sid="[^"]*"/, '')} id="${id}">${dentro}</h${nivel}>`
   })
-  return { html: listo, indice }
+  // El código no se traduce (Google Translate y el traductor del navegador lo respetan)
+  return { html: listo.replace(/<(pre|code)(?=[\s>])/g, '<$1 translate="no"'), indice }
 }
 
 const ENTIDADES = { '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&#039;': "'", '&#8217;': '’', '&#8216;': '‘', '&#8220;': '“', '&#8221;': '”', '&#8211;': '–', '&#8212;': '—', '&#8230;': '…', '&nbsp;': ' ', '&hellip;': '…' }
